@@ -191,13 +191,11 @@ Combined is Typical or Second or Third
 
 Composition preserves source order. Duplicate case names always produce notices, including diamond inheritance and identical declarations. The later case wins recovery. The original source declarations remain unchanged.
 
-## Methods And Extensions
+## Extensions
 
-`one case of` selection types may define functions.
+Extensions can add methods to a `one case of` type.
 
-They may also be extended with extensions.
-
-They do not support properties, fields, constructors, nested spaces, or ghosts.
+The selection body does not support function declarations, properties, fields, constructors, nested spaces, or ghosts. Parentheses on a case declare its payload parameters.
 
 ## Lowering
 
