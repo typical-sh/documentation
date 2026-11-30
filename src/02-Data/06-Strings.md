@@ -672,7 +672,7 @@ Typical string operations must not lower naïvely to JavaScript's UTF-16 `length
 
 Literal strings are interned by default when doing so preserves their value semantics. Constant literal concatenation and constant interpolation may be folded.
 
-Interning is not observable through program-level equality or identity because strings have no object identity. Typist may expose interning, shared storage, encoding, and other lowering choices through an implementation-focused editor view.
+Interning is not observable through program-level equality or identity because strings have no object identity. Types may expose interning, shared storage, encoding, and other lowering choices through an implementation-focused editor view.
 
 A future invariant declaration may allow authors to require or prohibit particular interning behavior. That invariant is not defined here.
 

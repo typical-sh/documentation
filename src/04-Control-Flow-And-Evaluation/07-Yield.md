@@ -14,7 +14,7 @@ Every `yield` requires an explicit operand.
 yield
 ```
 
-Typist may expand an incomplete `yield` by inserting `null`, but the resulting source is explicitly `yield null`.
+Types may expand an incomplete `yield` by inserting `null`, but the resulting source is explicitly `yield null`.
 
 # Loop Collection
 
@@ -121,7 +121,7 @@ The three operations append to `innerValues`, append to `outerValues`, and emit 
 
 The function boundary is an eligible terminal destination rather than a boundary that invalidates lookup. A nested function, callback, or worker begins its own target sequence; `yield` never crosses into its enclosing function.
 
-Typist manages each destination by identity and draws its visual connection.
+Types manages each destination by identity and draws its visual connection.
 
 An operation whose named loop target is not visible, not captured, or not a loop produces a prominent notice. The entire operation is cooked: its operand is not evaluated, it emits nothing, it does not suspend, and it does not make the function a generator. Execution continues with the following expression. The compiler never retargets an invalid operation to another destination.
 
@@ -137,7 +137,7 @@ values() returns yield int
 
 When a function has an implementation body, this explicit spelling is optional if a runnable function-targeting `yield` already infers the same generator kind. When the body is omitted, the `yield` annotation supplies the generator classification and element type.
 
-Typist draws the 🏓 function treatment and a non-editable `yields` chip in its signature presentation. `returns` and `yields` are derived editor chips rather than serialized or editable keywords. The broader syntax for explicit and inferred function result types is defined with function signatures.
+Types draws the 🏓 function treatment and a non-editable `yields` chip in its signature presentation. `returns` and `yields` are derived editor chips rather than serialized or editable keywords. The broader syntax for explicit and inferred function result types is defined with function signatures.
 
 The underlying protocol uses the familiar `Generator(TYieldType)`, `Iterator`, and `Iterable` terminology. Ping-pong is the human-facing Typical name, as `one case of` is the human-facing name for an algebraic data type.
 
@@ -172,7 +172,7 @@ Resumption continues with the following expression. The `yield` operation itself
 
 Reaching the end of a ping-pong function or executing a valueless function-targeting `return` completes the generator with plain `done()`. Typical generators do not have a separate final completion value.
 
-When a function-targeting `return` carries an operand inside a ping-pong function, the operand is evaluated, Typist draws `🗑️`, the result is discarded, and the generator then completes. A possible low-priority notice for this code smell is reserved for future diagnostic policy.
+When a function-targeting `return` carries an operand inside a ping-pong function, the operand is evaluated, Types draws `🗑️`, the result is discarded, and the generator then completes. A possible low-priority notice for this code smell is reserved for future diagnostic policy.
 
 To emit a final value and then complete, write both operations:
 

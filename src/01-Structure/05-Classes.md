@@ -117,7 +117,7 @@ Bunny is Animal (
 )
 ```
 
-Overrides are inferred by matching an inherited member. Typist renders an override marker before the declaration.
+Overrides are inferred by matching an inherited member. Types renders an override marker before the declaration.
 
 Override signatures may widen or narrow parameter and return types because override dispatch is not polymorphic. The member selected by a call is determined by the nominal type through which the value is accessed.
 
@@ -293,4 +293,4 @@ The same check catches indirect cycles across several classes and nested declara
 
 A ghost in a space is ignored and produces a notice. A `super` use outside class inheritance is also ignored and produces a notice.
 
-Typist may offer to insert an empty constructor when an edit requires a class.
+Types may offer to insert an empty constructor when an edit requires a class.

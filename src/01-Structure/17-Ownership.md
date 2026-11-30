@@ -15,7 +15,7 @@ Node (
 
 `weak` and `strong` are type-side modifiers. They are not declaration modifiers and do not use ownership groups.
 
-Typist may hide ownership modifiers in ordinary views. It may expose them as badges, icons, or in a dedicated ownership view. The modifiers remain part of the canonical program information even when a view does not render them as text.
+Types may hide ownership modifiers in ordinary views. It may expose them as badges, icons, or in a dedicated ownership view. The modifiers remain part of the canonical program information even when a view does not render them as text.
 
 ## Inferred Ownership
 
@@ -171,7 +171,7 @@ Inherited fields retain their original ownership classification. A child class c
 
 Weak ownership affects nullability and lifetime behavior, so it is part of the effective public type signature. Explicit `strong` acknowledgement is retained as ownership metadata but does not affect assignment compatibility.
 
-Typist may omit ownership information from ordinary API views when it is not relevant to the reader. An ownership-focused view must be able to show the complete effective ownership signature, including inherited fields.
+Types may omit ownership information from ordinary API views when it is not relevant to the reader. An ownership-focused view must be able to show the complete effective ownership signature, including inherited fields.
 
 ## Ghosts and Cycles
 

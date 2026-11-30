@@ -227,6 +227,6 @@ values() returns yield int
 
 A bodyless generator returns an empty generator. Its first `next()` reports completion and emits no element. When an implementation body is present, generator classification can still be inferred from a runnable function-targeting `yield`.
 
-Calling one returns a lazy `Generator(TYieldType)` whose body begins on its first `next()` call. Typist draws the 🏓 treatment and presents the function's primary result using a non-editable `yields` chip rather than the ordinary `returns` chip. These chips are derived editor presentation, not serialized keywords.
+Calling one returns a lazy `Generator(TYieldType)` whose body begins on its first `next()` call. Types draws the 🏓 treatment and presents the function's primary result using a non-editable `yields` chip rather than the ordinary `returns` chip. These chips are derived editor presentation, not serialized keywords.
 
 Typical generator terminology and protocol types remain `Generator`, `Iterator`, and `Iterable`; ping-pong is the human-facing name. See [[07-Yield]].

@@ -2,7 +2,7 @@
 
 `break` exits an enclosing breakable construct. `continue` advances an enclosing loop to its next iteration. Neither operation carries a value, and neither targets beyond the current function-like boundary.
 
-Outward control transfer uses labels introduced with `as` on loops and other eligible targets. Typist may render those connections visually, but the source form names the target directly.
+Outward control transfer uses labels introduced with `as` on loops and other eligible targets. Types may render those connections visually, but the source form names the target directly.
 
 # Break
 
@@ -102,7 +102,7 @@ items each item (
 
 A target name must resolve to a visible breakable construct. Incidental conditional bodies, match arms, uncaptured matches, and other non-breakable scopes are not valid targets.
 
-Typist draws a visual connection from each targeted `break` to its destination.
+Types draws a visual connection from each targeted `break` to its destination.
 
 An operation whose named target is not visible or is not breakable produces a prominent compiler notice. The operation is cooked, no control transfer occurs, and execution proceeds with the following expression. The compiler never retargets an invalid operation to another destination.
 
@@ -152,7 +152,7 @@ rows each row as outer (
 )
 ```
 
-Intermediate conditional, match, and standalone scope bodies are not valid `continue` targets. Typist manages and draws the destination loop using the same visual connection behavior as `break`.
+Intermediate conditional, match, and standalone scope bodies are not valid `continue` targets. Types manages and draws the destination loop using the same visual connection behavior as `break`.
 
 A valid `continue` performs the targeted loop's ordinary advancement exactly once. An `each` loop requests its next iterator result. A `loop` counter increments once before its next iteration begins.
 

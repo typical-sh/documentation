@@ -180,7 +180,7 @@ Eligible captured matches and standalone scopes are counted from nearest to oute
 
 A nested function, callback, worker, or other function-like body starts its own target sequence. `return` never crosses that boundary into an enclosing function.
 
-A suffix is a literal nonnegative decimal integer. Typist manages the destination by identity, draws its visual connection, removes leading zeros, canonicalizes `.0` to the unsuffixed spelling, and rewrites the depth when connected code moves.
+A suffix is a literal nonnegative decimal integer. Types manages the destination by identity, draws its visual connection, removes leading zeros, canonicalizes `.0` to the unsuffixed spelling, and rewrites the depth when connected code moves.
 
 An operation whose requested depth has no destination produces a prominent notice. The entire return is cooked: its operand is not evaluated, no control transfer occurs, and execution continues with the following expression. The compiler never clamps an invalid depth to another destination.
 
@@ -194,7 +194,7 @@ When a return abandons active `each` iterations before their iterators report `d
 
 A function-targeting `return` inside a 🏓 ping-pong function completes the generator with plain `done()`. Typical generators do not expose a separate final return value.
 
-When such a return carries an operand, the operand is evaluated, Typist draws `🗑️`, the result is discarded, and the generator completes. A low-priority notice for this code smell is reserved for future diagnostic policy.
+When such a return carries an operand, the operand is evaluated, Types draws `🗑️`, the result is discarded, and the generator completes. A low-priority notice for this code smell is reserved for future diagnostic policy.
 
 To emit one final value before completion, use both operations.
 

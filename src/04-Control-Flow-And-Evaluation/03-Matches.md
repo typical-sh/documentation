@@ -87,7 +87,7 @@ A pattern wholly covered by earlier patterns receives a prominent unreachable-pa
 
 When no arm matches, a standalone match continues with the expression after the block. A captured match produces frozen `null`.
 
-An empty match is valid. It evaluates the matched expression once and then follows the ordinary unmatched behavior. Typist gives it a low-priority notice because it has no arms.
+An empty match is valid. It evaluates the matched expression once and then follows the ordinary unmatched behavior. Types gives it a low-priority notice because it has no arms.
 
 ## `else`
 
@@ -136,7 +136,7 @@ result = value matches (
 )
 ```
 
-Typist draws a non-editable implicit-`return` marker beside the sole expression in a single-expression arm. A multi-expression statement body has no such marker and must contain an explicit serialized `return` to supply a result. Changing the number of expressions changes the arm form and receives immediate visual feedback.
+Types draws a non-editable implicit-`return` marker beside the sole expression in a single-expression arm. A multi-expression statement body has no such marker and must contain an explicit serialized `return` to supply a result. Changing the number of expressions changes the arm form and receives immediate visual feedback.
 
 Match-arm bodies are incidental scopes. They are neither independent `break` targets nor independent `return` targets. A captured match itself is eligible for both operations.
 
@@ -224,7 +224,7 @@ letter always matches (
 )
 ```
 
-The compiler must prove that the preceding patterns cover every possible value of the matched expression. A coverage hole produces a prominent notice. Typist displays an injected `else null`, and the compiler emits that recovery so execution remains safe.
+The compiler must prove that the preceding patterns cover every possible value of the matched expression. A coverage hole produces a prominent notice. Types displays an injected `else null`, and the compiler emits that recovery so execution remains safe.
 
 For a captured match, an injected fallback adds `null` to the resulting type. For a standalone match, its value is discarded and execution continues after the block.
 
@@ -259,7 +259,7 @@ A supplied payload position may contain:
 - A literal.
 - A statically resolvable compile-time constant.
 - A nested case pattern.
-- A new binding rendered by Typist with the `🥚` decoration.
+- A new binding rendered by Types with the `🥚` decoration.
 
 An ordinary identifier does not create a binding. Under the static pattern rules, it must resolve to a compile-time constant.
 
@@ -311,4 +311,4 @@ Bounds and steps must be statically resolvable. The subject and range types must
 
 Overlapping ranges follow the ordinary first-pattern-wins rule. Empty or fully shadowed range patterns receive prominent notices and are cooked. Exhaustiveness analysis accounts for inclusivity, boundaries, direction, and step alignment.
 
-Typist presents match patterns and bodies in aligned columns. It draws `⏵` after patterns connected to a body and `⏷` after preceding patterns that share the following body. These are editor presentations rather than serialized source tokens.
+Types presents match patterns and bodies in aligned columns. It draws `⏵` after patterns connected to a body and `⏷` after preceding patterns that share the following body. These are editor presentations rather than serialized source tokens.

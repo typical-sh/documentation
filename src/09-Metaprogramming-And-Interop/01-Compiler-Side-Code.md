@@ -1,9 +1,9 @@
 
-_Design document. Captures the staging model, the compile/runtime bridge, the reflection tier, and the provenance model that makes generated code reviewable in Typist._
+_Design document. Captures the staging model, the compile/runtime bridge, the reflection tier, and the provenance model that makes generated code reviewable in Types._
 
 ## 1. Motivation
 
-Typical is meant to compile to native code while staying fully sound and always-compiling. Separately, Typist is meant to let AI generate large bodies of code that a human can still understand and direct rather than accept as a black box.
+Typical is meant to compile to native code while staying fully sound and always-compiling. Separately, Types is meant to let AI generate large bodies of code that a human can still understand and direct rather than accept as a black box.
 
 Those two goals meet at a single feature: **compile-time code that can construct and mutate the program itself**, with the compiler recording enough about that construction that a reviewer can trace any piece of generated code back to exactly what produced it — not by static analysis after the fact, but because the compiler watched it happen.
 
@@ -97,9 +97,9 @@ App (
 Typical has no `new` keyword — constructing something is just calling it, e.g. `RuntimeObject()`. What that call produces depends on which side calls it:
 
 - At runtime, `RuntimeObject()` allocates an ordinary instance.
-- At compile time, a constructor call produces a **builder / code-DOM representation** of the class — something you can mutate (add fields, rename, etc.) before it's appended anywhere. Typist renders this with a leading 🏗️ before the call (`🏗️ RuntimeObject()`), so the distinction is visible directly in the editor rather than only inferable from context.
+- At compile time, a constructor call produces a **builder / code-DOM representation** of the class — something you can mutate (add fields, rename, etc.) before it's appended anywhere. Types renders this with a leading 🏗️ before the call (`🏗️ RuntimeObject()`), so the distinction is visible directly in the editor rather than only inferable from context.
 
-The same syntax produces a different _shape_ of result depending on stage — a bigger asymmetry than ordinary staging, where `!`-evaluation usually just means "the same semantics, resolved early." In a plain text editor this ambiguity would be a real hazard (code reading `ro.fields.push(...)` could be misread as mutating an object's data rather than a class's shape). Typist's 🏗️ marker resolves this at the point of construction, so the ambiguity never reaches the reader in the first place — it's a rendering concern, not a type-system concern.
+The same syntax produces a different _shape_ of result depending on stage — a bigger asymmetry than ordinary staging, where `!`-evaluation usually just means "the same semantics, resolved early." In a plain text editor this ambiguity would be a real hazard (code reading `ro.fields.push(...)` could be misread as mutating an object's data rather than a class's shape). Types's 🏗️ marker resolves this at the point of construction, so the ambiguity never reaches the reader in the first place — it's a rendering concern, not a type-system concern.
 
 ### Sealing
 
@@ -111,9 +111,9 @@ Because `! startup` blocks and other compile-time code are **run by an interpret
 
 This is a materially different (and easier) problem than the one the generation-chain document originally posed. That document assumed provenance would have to be **static** — given a piece of generated output, work backward through the generator's source to find the rule that must have emitted it. That's tractable for template-shaped generation but breaks down for arbitrary reflection, where there's no clean rule-to-output mapping to point at.
 
-Interpreted execution sidesteps the inverse problem entirely: the compiler already knows what produced a value, because it watched the value get produced. This is what makes unrestricted compile-time construction compatible with Typist's fault-localization goals — the power and the traceability are no longer in tension, because traceability doesn't depend on the generation being structured. It depends on the compiler being the one executing it, step by step, with a record kept.
+Interpreted execution sidesteps the inverse problem entirely: the compiler already knows what produced a value, because it watched the value get produced. This is what makes unrestricted compile-time construction compatible with Types's fault-localization goals — the power and the traceability are no longer in tension, because traceability doesn't depend on the generation being structured. It depends on the compiler being the one executing it, step by step, with a record kept.
 
-This also means the trace shown to a reviewer is a property of one run, not a static property of the generator — if a `! startup` block branches on something that can vary between runs, the chain-of-history view is a debugging/replay artifact tied to that run, not something Typist can present without having executed the generator at least once.
+This also means the trace shown to a reviewer is a property of one run, not a static property of the generator — if a `! startup` block branches on something that can vary between runs, the chain-of-history view is a debugging/replay artifact tied to that run, not something Types can present without having executed the generator at least once.
 
 ## 6. Why two different restrictions solve two different problems
 

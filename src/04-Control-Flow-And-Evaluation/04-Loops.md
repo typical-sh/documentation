@@ -100,7 +100,7 @@ Unused bindings are removed when they are not needed by generated code.
 
 ### Too Many Bindings
 
-Bindings beyond the iterable's maximum supported position are ignored and receive compiler notices. Typist renders these tokens with strike-out styling.
+Bindings beyond the iterable's maximum supported position are ignored and receive compiler notices. Types renders these tokens with strike-out styling.
 
 ```typical
 items each item index source extra another (
@@ -411,7 +411,7 @@ If the source type does not provide a qualifying iteration protocol, the entire 
 - The iterable expression is not evaluated.
 - No protocol member is called.
 - The loop body does not execute.
-- Typist marks the complete loop scope as unrunnable.
+- Types marks the complete loop scope as unrunnable.
 - A captured cooked loop produces frozen `null`.
 - The compiler produces a notice at the loop boundary.
 
@@ -533,7 +533,7 @@ On a 32-bit target, it wraps after `u32.max`; on a 64-bit target, it wraps after
 
 `loop` supports no other bindings. Extra bindings are ignored and receive notices without cooking the loop.
 
-The counter follows the same body scope and immutability rules as an `each` binding. Extra bindings receive the same Typist strike-out treatment as extras after `each`.
+The counter follows the same body scope and immutability rules as an `each` binding. Extra bindings receive the same Types strike-out treatment as extras after `each`.
 
 `loop` is compiler-provided control flow. It does not call `iterator()` or `next()`.
 

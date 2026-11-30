@@ -232,7 +232,7 @@ console.log(counter.read())
 
 Direct ordinary members of a returned nested instance remain public. Protection applies to the route into the containing class's implementation structure, not to every member of every value whose type was declared beneath that class.
 
-Adding or removing a constructor recomputes storage ownership below that declaration up to the next nested class. Typist preserves declaration identity and folding state and reports accesses that became invalid; it does not synthesize an instance or rewrite those accesses automatically.
+Adding or removing a constructor recomputes storage ownership below that declaration up to the next nested class. Types preserves declaration identity and folding state and reports accesses that became invalid; it does not synthesize an instance or rewrite those accesses automatically.
 
 ## Nested Classes
 
@@ -310,7 +310,7 @@ Spaces and classes cannot be anonymous. The only unnamed structural space is the
 
 ## Editor Rendering
 
-Typist renders a space with a small folder-style badge and a class with the ordinary class rendering. When a space and class share a name, Typist places them adjacently.
+Types renders a space with a small folder-style badge and a class with the ordinary class rendering. When a space and class share a name, Types places them adjacently.
 
 The badges are editor projections and are not persisted as source tokens.
 

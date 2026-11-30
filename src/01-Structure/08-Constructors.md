@@ -201,7 +201,7 @@ Bunny is Animal (
 )
 ```
 
-Typist inserts required `super(...)` calls automatically on paths that materialize `this`. These calls are fixed tokens: they may be reordered where permitted but cannot be deleted while the path still initializes `this`. `this` is unavailable until every required parent constructor call has completed.
+Types inserts required `super(...)` calls automatically on paths that materialize `this`. These calls are fixed tokens: they may be reordered where permitted but cannot be deleted while the path still initializes `this`. `this` is unavailable until every required parent constructor call has completed.
 
 When a child constructor omits its body, implicit parent calls are available only when every required parent argument can be supplied by defaults or optional parameters. Missing required parent arguments produce a notice and construction recovery until an explicit body supplies the call. Typical does not silently zero required parent arguments.
 
