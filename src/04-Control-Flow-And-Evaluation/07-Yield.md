@@ -64,14 +64,14 @@ unique = items each item (
 
 The current capture is immutable. It cannot be reassigned or mutated from inside the loop. This allows the common build-then-freeze collection pattern without introducing a temporarily mutable source value.
 
-When the current capture is emitted to the function, the consumer receives a stable immutable snapshot. Later loop yields create newer accumulated versions without changing an already exposed snapshot. The compiler may implement this through freezing, structural sharing, or copy-on-write storage without changing source semantics.
+To emit the completed capture to the generator consumer, yield it after the loop closes.
 
 ```typical
-snapshots(items is Item[]) (
+snapshot(items is Item[]) (
 	collected = items each item (
 		yield item
-		yield to function collected
 	)
+	yield collected
 )
 ```
 
@@ -99,11 +99,10 @@ Eligible yield destinations are:
 
 Uncaptured loops are not yield destinations. Conditional bodies, match arms, standalone scopes, calls, conditions, and ordinary grouping parentheses are not yield destinations.
 
-An unqualified `yield` targets the nearest eligible destination. Use `yield to` followed by a visible captured loop label and the value to yield. A function-targeting yield uses `yield to function`:
+An unqualified `yield` targets the nearest eligible destination. Use `yield to` followed by a visible captured loop label and the value to yield.
 
-- `yield value` targets the nearest eligible destination.
+- `yield value` targets the nearest captured loop, or the current function when no captured loop encloses it.
 - `yield to outer value` targets the visible captured loop labeled `outer`.
-- `yield to function value` targets the current function.
 
 ```typical
 produce() (
@@ -111,13 +110,12 @@ produce() (
 		innerValues = innerItems each innerItem as inner (
 			yield innerItem
 			yield to outer transform(innerItem)
-			yield to function summarize(innerItem)
 		)
 	)
 )
 ```
 
-The three operations append to `innerValues`, append to `outerValues`, and emit from `produce`, respectively.
+The first yield appends to `innerValues`. The labeled yield appends to `outerValues`.
 
 The function boundary is an eligible terminal destination rather than a boundary that invalidates lookup. A nested function, callback, or worker begins its own target sequence; `yield` never crosses into its enclosing function.
 
