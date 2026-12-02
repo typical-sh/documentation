@@ -83,7 +83,6 @@ Typical automatically converts compatible numeric representations:
 
 1. A provably lossless conversion is inserted silently.
 2. A potentially lossy conversion is inserted and receives the saw decoration (🪚).
-3. `declare noAutomaticNumberConversion` reports potentially lossy automatic conversions within its scope. An explicit conversion satisfies the declaration.
 
 The saw is an editor decoration. It communicates that the generated program contains a conversion that can discard information.
 
@@ -94,8 +93,6 @@ target is u8 = 🪚source
 // > 1
 console.log(target)
 ```
-
-Typical still produces compiled output when an automatic conversion violates `declare noAutomaticNumberConversion`. The compiler reports a notice and uses the ordinary conversion as its recovery behavior.
 
 ## Fixed-Decimal Conversion
 
