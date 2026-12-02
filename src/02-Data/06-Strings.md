@@ -210,7 +210,7 @@ Negative floating-point zero stringifies as `"0"`.
 
 Interpolating a `char` inserts its scalar value as text. Interpolating a `string` inserts it unchanged.
 
-Interpolating a `byte string` invokes its built-in `toString()`, which uses [Byte String To String Conversion](#byte-string-to-string-conversion). The interpolation receives a saw when the byte value may contain bytes above `127`.
+Interpolating a `byte string` invokes its built-in `toString()`, which uses [Byte String To String Conversion](#byte-string-to-string-conversion). This widens each byte to the Unicode scalar with the same numeric value.
 
 Arrays use JavaScript-compatible comma-joined string conversion. Elements recursively use their own string conversion.
 
@@ -380,7 +380,9 @@ Two `char` values produce `byte string` when both are statically known to be ASC
 'é' + '😀'
 ```
 
-Concatenating `string` with `byte string` produces `string`. The byte operand first undergoes the saw-bearing conversion defined in [Byte String To String Conversion](#byte-string-to-string-conversion).
+Both `string + byte string` and `byte string + string` produce `string`. The byte-string operand widens silently, preserving every byte as the Unicode scalar with the same numeric value. See [Byte String To String Conversion](#byte-string-to-string-conversion).
+
+If the concatenation is assigned to a `byte string` destination, the resulting `string` undergoes [String To Byte String Conversion](#string-to-byte-string-conversion). This conversion gets a saw if the result may contain a scalar above `U+007F`. That includes scalars contributed by widening bytes above `127`.
 
 The byte-preserving concatenation cases are defined under [Byte String Concatenation](#byte-string-concatenation).
 
@@ -485,12 +487,12 @@ bytes = byte "A\xFFB"
 bytes.length
 ```
 
-Bracket indexing uses zero-based byte positions and returns `u8` in O(1).
+Bracket indexing uses zero-based byte positions and returns a one-byte `byte string` in O(1). The result contains the selected byte unchanged.
 
 ```typical
-// > 65, as u8
+// > byte "A"
 bytes[0]
-// > 255, as u8
+// > byte "\xFF"
 bytes[1]
 ```
 
@@ -500,7 +502,7 @@ Byte indexing uses the same total boundary policy as ordinary string indexing:
 
 - A negative index clamps to position `0`.
 - An index at least `length` clamps to position `length - 1`.
-- Indexing an empty byte string returns `0` as `u8`.
+- Indexing an empty byte string returns a one-byte byte string containing NUL (`byte "\x00"`).
 
 A statically provable fallback produces a compiler notice. A fallback discovered during interpreted execution produces a debugging-interpreter notice. Compiled execution returns the deterministic fallback without changing control flow.
 
@@ -555,9 +557,7 @@ byte "ab" + 'c'
 'a' + byte "bc"
 ```
 
-When the character is not statically known to be ASCII, concatenation widens to `string`. The byte-string operand undergoes byte-to-string conversion; the `char` remains its ordinary Unicode scalar.
-
-The byte-to-string conversion receives a saw when the byte operand may contain a value above `127`.
+When the character is not statically known to be ASCII, concatenation widens to `string`. The byte-string operand widens silently, including when it contains bytes above `127`. The `char` retains its Unicode scalar value. Assigning the result to a `byte string` uses the same narrowing rule as mixed string concatenation.
 
 When concatenation produces `byte string`, `+=` creates a new byte sequence and reassigns a mutable byte-string binding. Concatenation that widens to `string` follows the ordinary assignment-conversion rules instead. The compiler may coalesce allocations without changing evaluation order.
 
@@ -584,24 +584,15 @@ This conversion is not UTF-8 encoding. Use the explicit Web Encoding APIs when e
 
 ### Byte String To String Conversion
 
-Converting `byte string` to `string` processes one byte at a time:
-
-- Bytes from `0` through `127` become the equal-valued Unicode scalar.
-- Bytes from `128` through `255` become the NUL scalar `U+0000`.
-
-The conversion preserves byte-to-scalar index correspondence: the result's `codeLength` equals the source's byte `length`. It receives a saw wherever a byte above `127` may occur.
+Converting `byte string` to `string` widens each byte from `0` through `255` to the equal-valued Unicode scalar. This preserves every byte value and the byte-to-scalar index correspondence. The result's `codeLength` equals the source's byte `length`. The conversion is lossless and receives no saw.
 
 ```typical
 source is byte string = byte "A\xFFB"
-// > "A\0B"
-text is string = 🪚source
+// > "AÿB"
+text is string = source
 ```
 
-The conversion does not attempt UTF-8, Latin-1, transliteration, or replacement-character decoding. It is not guaranteed to round-trip bytes outside the ASCII range.
-
-The optional `character` binding in byte iteration is different: it explicitly widens each `u8` numerically to `char`, so byte `255` becomes `U+00FF`. Whole-value conversion to `string` instead maps that byte to NUL.
-
-The built-in `byte string.toString()` uses this whole-value byte-to-string conversion. A byte-oriented API may instead accept `byte string` directly and expose its raw values according to that API; it does not obtain raw bytes by implicitly treating them as ordinary Unicode text.
+The built-in `byte string.toString()` uses this whole-value widening. The optional `character` binding in byte iteration uses the same byte-to-scalar mapping for one byte.
 
 ## Equality And Ordering
 
@@ -665,6 +656,8 @@ An ordinary string may lower to scalar storage, UTF-8 plus a scalar-offset table
 - The specified grapheme `length`.
 
 A byte string may lower directly to Rust byte storage such as a byte slice or byte vector. Borrowing, moving, cloning, copy-on-write storage, and reference-counted storage are compiler decisions and do not change Typical value semantics.
+
+The TypeScript checker represents `byte string` as a `string` alias so string methods and assignments can be checked. Typical retains the string family to apply its own conversion and result rules. Both indexing and slicing a byte string produce a byte string.
 
 Typical string operations must not lower naïvely to JavaScript's UTF-16 `length` or indexing operations in a future JavaScript backend. Such a backend may use generated runtime helpers or indexed representations while still using TypeScript as a type-checking intermediate.
 
