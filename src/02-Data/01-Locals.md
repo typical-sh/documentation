@@ -275,23 +275,23 @@ z = (0 + 1) * 2
 ```
 
 ```typical
-// Null coalesce:
-🥚 x = a() + b()🛡️.c else 🥚 x
+// Fallback:
+🥚 x = a() + b()🛡️.c or 🥚 x
 
 // Expands to:
 x_1 = a()
-x += b()?.c else x_1
+x += b()?.c or x_1
 ```
 
 ```typical
 // Nullable operator
 compute(): int | null { ... }
 
-🥚 value = compute() + (🥚 value else 0)
+🥚 value = compute() + (🥚 value or 0)
 
 // Expands to:
 value_1 = compute()
-value += value_1 else 0
+value += value_1 or 0
 ```
 
 ## Rationale

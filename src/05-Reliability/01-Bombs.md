@@ -172,7 +172,7 @@ propagate2() 💣 (
 
 # Catching Bombs
 
-You can catch bombs using the `catch` operator. It is worth noting that `catch` in Typical operates nothing like `catch` in most try/catch supporting languages. Instead it's conceptually much closer to the null coalescing operator (`??`).
+You can catch bombs using the `catch` operator. It is worth noting that `catch` in Typical operates nothing like `catch` in most try/catch supporting languages. Instead it's conceptually much closer to the fallback operator `or`.
 
 The catch operator essentially does "expression fall-through, if and only if the value is a bomb". For example:
 
@@ -188,18 +188,18 @@ getStringMaybe(): string 💣 (
 )
 ```
 
-Below is a more complex example using `catch` with `??`, to show how the fall through operates:
+Below is a more complex example using `catch` with `or`, to show how the fall through operates:
 
 ```typical
 
-nullishFirst() (
-	🥚 str = getStringNullBomb() 💣 ?? "Null" catch "Bomb"
+fallbackFirst() (
+	🥚 str = getStringNullBomb() 💣 or "Null" catch "Bomb"
 	// > Returns Hello! or Null! or Bomb!
 	return str + "!"
 )
 
 catchFirst() (
-	🥚 str = getStringNullBomb() 💣 catch "Bomb" ?? "Null"
+	🥚 str = getStringNullBomb() 💣 catch "Bomb" or "Null"
 	// > Returns Hello! or Bomb! or Null!
 	return str + "!"
 )

@@ -626,9 +626,7 @@ Locale-sensitive comparison uses the explicit ECMA-402 collation APIs.
 
 ## Explicit Boolean Conversion
 
-Strings do not participate in implicit truthiness. A condition must be boolean as defined in the control-flow specification.
-
-Explicit Boolean conversion produces `false` for an empty `string` or empty `byte string` and `true` for a nonempty value.
+Both ordinary and byte strings pass the [[../04-Control-Flow-And-Evaluation/01-Conditionals|condition test]], including empty strings. Prefix `!!` returns `true` for those values. Compare explicitly with the empty string when testing for content.
 
 ## Locale Behavior
 

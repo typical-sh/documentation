@@ -96,16 +96,15 @@ isReady = false
 shouldWait = not isReady
 ```
 
-Use `and` and `or` for boolean logic when both sides are boolean expressions.
+Use `and` and `or` for boolean logic and value fallback.
 
 ```typical
 canSend = isReady and hasConnection
 canRetry = hasRetries or isManualOverride
+label = name or "Anonymous"
 ```
 
-`and` and `or` short-circuit like JavaScript `&&` and `||`. The symbolic spellings still parse as legacy input, but tooling should rewrite them to `and` and `or`.
-
-The same words are also used by coalescing forms in value-producing expressions. See [[02-Coalescing]] for fallback behavior such as `??`, `else`, and `catch`.
+Both operators short-circuit using the condition rule. Only `false` and `null` fail. Use `!!` to convert a value to boolean using the same rule. See [[02-Coalescing]] for operand selection and bomb recovery.
 
 ## Bitwise Operators
 

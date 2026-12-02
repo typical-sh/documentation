@@ -10,7 +10,7 @@ Higher rows bind more tightly.
 | ---------- | --------- | ------------- | ----- |
 | 16 | `.` `()` `[]` | Left | Member access, calls, indexing |
 | 15 | postfix `throw` | Left | Bomb propagation |
-| 14 | `not` `!` unary `+` unary `-` | Right | Prefix unary operators |
+| 14 | `not` `!` `!!` unary `+` unary `-` | Right | Prefix unary operators |
 | 13 | `**` | Right | Exponentiation |
 | 12 | `*` `/` `\` `%` | Left | Multiplication, fractional division, integer division, remainder |
 | 11 | `+` `-` | Left | Addition, subtraction |
@@ -21,7 +21,7 @@ Higher rows bind more tightly.
 | 6 | `^` | Left | Bitwise xor |
 | 5 | `|` | Left | Bitwise or |
 | 4 | `and` | Left | Boolean and; also participates in coalescing forms |
-| 3 | `or` `??` `else` `catch` | Left | Boolean or and fallback operators |
+| 3 | `or` `catch` | Left | Boolean or and fallback operators |
 | 2 | `? :` | Right | Ternary conditional |
 | 1 | `=` `+=` `-=` `*=` `/=` `\=` `%=` `**=` | Right | Assignment recovery only |
 
@@ -78,13 +78,12 @@ Comparison overloads are declared as fixed pairs. `operator == !=` defines `==` 
 | Operator | Name | Result |
 | -------- | ---- | ------ |
 | `!` | Boolean negation | `boolean` |
-| `and` | Boolean and / true coalescing | Depends on context |
-| `or` | Boolean or / false coalescing | Depends on context |
-| `??` | Null coalescing | Left value without `null`, or fallback |
-| `else` | False-or-null coalescing | Left value without `false` or `null`, or fallback |
+| `!!` | Condition conversion | False for `false` and `null`, otherwise true |
+| `and` | Continue when the left passes | Left if false or null, otherwise right |
+| `or` | Fall back when the left fails | Right if left is false or null, otherwise left |
 | `catch` | Bomb coalescing | Left value without bomb, or fallback |
 
-Typical does not use broad JavaScript-style truthiness. Coalescing operators fall through only for the condition named by the operator.
+Only `false` and `null` fail the shared condition test. Prefix `!!` returns the Boolean result of that test. See [[../07-Operators/02-Coalescing]] for evaluation order.
 
 `&&` and `||` parse as legacy spellings for `and` and `or`. Tooling should rewrite them to the Typical spellings.
 
