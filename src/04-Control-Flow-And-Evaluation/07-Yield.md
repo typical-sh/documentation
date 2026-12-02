@@ -70,7 +70,7 @@ When the current capture is emitted to the function, the consumer receives a sta
 snapshots(items is Item[]) (
 	collected = items each item (
 		yield item
-		yield function collected
+		yield to function collected
 	)
 )
 ```
@@ -99,19 +99,19 @@ Eligible yield destinations are:
 
 Uncaptured loops are not yield destinations. Conditional bodies, match arms, standalone scopes, calls, conditions, and ordinary grouping parentheses are not yield destinations.
 
-An unqualified `yield` targets the nearest eligible destination. A targeted loop yield names a visible captured loop label before the operand. A function-targeting yield uses `yield function`:
+An unqualified `yield` targets the nearest eligible destination. Use `yield to` followed by a visible captured loop label and the value to yield. A function-targeting yield uses `yield to function`:
 
 - `yield value` targets the nearest eligible destination.
-- `yield outer value` targets the visible captured loop labeled `outer`.
-- `yield function value` targets the current function.
+- `yield to outer value` targets the visible captured loop labeled `outer`.
+- `yield to function value` targets the current function.
 
 ```typical
 produce() (
 	outerValues = outerItems each outerItem as outer (
 		innerValues = innerItems each innerItem as inner (
 			yield innerItem
-			yield outer transform(innerItem)
-			yield function summarize(innerItem)
+			yield to outer transform(innerItem)
+			yield to function summarize(innerItem)
 		)
 	)
 )

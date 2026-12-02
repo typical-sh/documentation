@@ -78,13 +78,13 @@ Single-result values are supplied with `return`, while captured-loop elements an
 
 An unqualified `break` targets the nearest breakable construct.
 
-An outward `break` names a visible breakable target:
+Use `break from` followed by the label of a visible breakable construct. Execution resumes after that construct.
 
 ```typical
 outerItems each outerItem as outer (
 	innerItems each innerItem as inner (
 		if (shouldStopEverything(innerItem)) (
-			break outer
+			break from outer
 		)
 	)
 )
@@ -117,7 +117,7 @@ outerItems each outerItem as outer (
 	middleItems each middleItem as middle (
 		innerItems each innerItem as inner (
 			if (shouldStop(innerItem)) (
-				break outer
+				break from outer
 			)
 		)
 	)
@@ -140,13 +140,13 @@ items each item (
 )
 ```
 
-An unqualified `continue` targets the current loop. An outward `continue` names a visible loop target:
+An unqualified `continue` targets the current loop. Use `continue to` followed by the label of a visible loop to advance that loop.
 
 ```typical
 rows each row as outer (
 	row each cell as inner (
 		if (skipRow(cell)) (
-			continue outer
+			continue to outer
 		)
 	)
 )

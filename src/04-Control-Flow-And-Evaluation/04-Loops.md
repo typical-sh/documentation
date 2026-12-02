@@ -33,7 +33,7 @@ A loop may be labeled with `as` after its iteration bindings:
 rows each row as outer (
 	row each cell as inner (
 		if (skipRow(cell)) (
-			continue outer
+			continue to outer
 		)
 	)
 )
@@ -517,7 +517,7 @@ It may also be labeled after the counter binding, or directly after `loop` when 
 ```typical
 loop index as outer (
 	loop as inner (
-		break outer
+		break from outer
 	)
 )
 ```
