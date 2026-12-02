@@ -17,7 +17,7 @@ Each accessor prefixes exactly one statement or expression. The getter supplies 
 
 ```typical
 name is string (
-	- The display name of this user.
+	/ The display name of this user.
 	get (
 		logRead()
 		return firstName + " " + lastName

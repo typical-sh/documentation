@@ -47,7 +47,7 @@ Panel (
 	title is string (
 // > Navigation
 	
-		- Names the panel for visible navigation.
+		/ Names the panel for visible navigation.
 	)
 )
 ```

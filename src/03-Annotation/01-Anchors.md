@@ -8,19 +8,19 @@ An anchor is not a proof, contract, invariant, test, or formal postcondition. De
 
 ## Syntax
 
-An anchor begins with `-` at a structural boundary:
+An anchor begins with a single `/` as the first non-whitespace character on a code line. The marker can be followed immediately by prose or by a space. A bare `/` is an empty anchor.
 
 ```typical
 PaymentRecovery (
-	- Keeps declined payments understandable to the customer.
+	/ Keeps declined payments understandable to the customer.
 
 	retryPayment() (
-		- Load the current payment attempt.
+		/ Load the current payment attempt.
 	)
 )
 ```
 
-The dash is the only serialized anchor marker. The old `#` fragment syntax, addressed fragments, anchor headings, nested anchor trees, and inherited fragment spines are not part of the language.
+A line beginning with `//` is a comment. A line beginning with any other slash sequence opens an anchor, including `/=`. Put a division operator on the same line as its left operand. The old `#` fragment syntax, addressed fragments, anchor headings, nested anchor trees, and inherited fragment spines are not part of the language.
 
 Each serialized anchor is one physical line. It ends at the line break. Long or compound intent should be split into multiple anchors or rewritten into one concise sentence.
 
@@ -30,8 +30,8 @@ Comments are separate. A `//` comment may visually group nearby anchors, but it 
 
 ```typical
 // Customer-visible recovery
-- Keeps recovery language consistent with checkout.
-- Should failed gift-card payments use the same retry path?
+/ Keeps recovery language consistent with checkout.
+/ Should failed gift-card payments use the same retry path?
 ```
 
 ## Text Characters
@@ -57,7 +57,7 @@ There is no general escape syntax for anchor prose. Reserved characters, includi
 If the final non-whitespace character of an anchor is `?`, the compiler classifies it as a pending question anchor. Raw `?` is not permitted anywhere else in anchor prose.
 
 ```typical
-- Should failed gift-card payments use the same retry path?
+/ Should failed gift-card payments use the same retry path?
 ```
 
 Pending question anchors are compiler-recognized unresolved decisions. The language does not constrain what kind of question may be asked beyond the ordinary anchor character rules.
@@ -71,15 +71,15 @@ Accepted non-question anchors are classified as declarative, imperative, or unce
 A **declarative anchor** states a fact, responsibility, invariant-like intent, constraint, or guardrail about its enclosing declaration.
 
 ```typical
-- Payment failures remain explainable without exposing processor internals.
+/ Payment failures remain explainable without exposing processor internals.
 ```
 
 An **imperative anchor** gives an instruction at an executable source position. Implementation may be inserted after it while retaining the anchor as the statement of intent.
 
 ```typical
 retryPayment() (
-	- Load the current payment attempt.
-	- Return the normalized retry outcome.
+	/ Load the current payment attempt.
+	/ Return the normalized retry outcome.
 )
 ```
 
@@ -94,11 +94,11 @@ Imperative anchors may appear only inside executable bodies: functions, construc
 Braces introduce a semantic island inside an anchor. A semantic island uses its own grammar rather than the raw anchor-prose character rules. Partial Verification is provisional and is not required for parsing islands.
 
 ```typical
-- Keeps offline work usable when {Network} is unavailable.
-- Makes initialization failures from {calculateThings()} actionable.
-- Preserve the behavior described in {chat:2f4a9d87}.
-- Compare the current layout against {image:reference%20layout.png}.
-- Follow the accessibility guidance at {https://example.com/a11y}.
+/ Keeps offline work usable when {Network} is unavailable.
+/ Makes initialization failures from {calculateThings()} actionable.
+/ Preserve the behavior described in {chat:2f4a9d87}.
+/ Compare the current layout against {image:reference%20layout.png}.
+/ Follow the accessibility guidance at {https://example.com/a11y}.
 ```
 
 The final `?` rule for pending questions applies to the anchor as a whole, outside islands. A question mark inside an island does not classify the anchor as pending.
@@ -128,11 +128,11 @@ An imperative anchor introduces an implementation context for the statements tha
 
 ```typical
 download() (
-	- Download the data.
+	/ Download the data.
 	size = getSize()
 	data = getData(size)
 
-	- Organize the results alphabetically.
+	/ Organize the results alphabetically.
 	sortAlphabetically(data)
 )
 ```
@@ -143,8 +143,8 @@ A sketch may contain only the instructions. Filling it in inserts ordinary state
 
 ```typical
 download() (
-	- Download the data.
-	- Organize the results alphabetically.
+	/ Download the data.
+	/ Organize the results alphabetically.
 )
 ```
 
@@ -152,12 +152,12 @@ A verification agent checks whether the statements in each context contribute to
 
 ```typical
 download() (
-	- Download the data.
+	/ Download the data.
 	size = getSize()
 	data = getData(size)
 	sendUnrelatedReminder() // The verification agent flags unrelated work here.
 
-	- Organize the results alphabetically.
+	/ Organize the results alphabetically.
 	sortAlphabetically(data)
 )
 ```
@@ -197,7 +197,7 @@ Fields use an optional anchor body after the complete field declaration when the
 ```typical
 value is int = 12 (
 	// Ranking
-	- Keeps ranking changes explainable when this confidence score changes.
+	/ Keeps ranking changes explainable when this confidence score changes.
 )
 ```
 

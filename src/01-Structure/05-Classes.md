@@ -59,7 +59,7 @@ Counter (
 	count is int = 0 (
 // > Persistence
 	
-		- Starts at zero for newly created counters.
+		/ Starts at zero for newly created counters.
 	)
 )
 ```

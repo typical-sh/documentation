@@ -1,6 +1,6 @@
 # Comments
 
-Comments are free-form text for human readers. They begin with `//` and continue to the end of the physical line.
+Comments are free-form text for human readers. They begin with `//` as the first non-whitespace characters on a code line and continue to the end of the physical line. The text can follow immediately, as in `//comment`. A bare `//` is an empty comment.
 
 ```typical
 // Explain why this value is fixed.

@@ -34,7 +34,7 @@ displayName() returns string ()
 
 // Also the same executable result, with owned anchors:
 displayName() returns string (
-	- Names the visible user.
+	/ Names the visible user.
 )
 ```
 
