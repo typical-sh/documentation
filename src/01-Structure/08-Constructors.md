@@ -72,7 +72,9 @@ User (
 )
 ```
 
-A field type may be inferred from a definite constructor assignment. If a stored field is not definitely assigned by the end of construction, the compiler produces a notice and supplies a recovery value.
+The field declaration supplies the field's type through an annotation or inference from its initializer. Constructor assignments are checked against that type. A declaration with neither an annotation nor an initializer receives a notice independently of any constructor assignments.
+
+If a stored field is not definitely assigned by the end of construction, the compiler produces a notice and supplies a recovery value.
 
 The observable `this` instance is materialized on first touch. The first touch may be explicit `this`, implicit receiver access, `super(...)`, explicit `return this`, or constructor fallthrough. At that point, Typical allocates and establishes the zero value of all storage, then initializes parent class parts before child class parts. Within each class body, explicit field initializers run in lexical source order, descending through instance-owned spaces where those spaces appear. Nested classes are not initialized as part of the outer instance.
 

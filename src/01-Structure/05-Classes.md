@@ -26,16 +26,16 @@ Classes are reference types by default. Primitive classes define value types and
 
 ## Fields
 
-Stored fields are class or space members that begin with a runtime member name. A field may omit its type annotation; a bare field is equivalent to a field annotated as `unknown`.
+Stored fields are class or space members that begin with a runtime member name. A stored field declaration requires a type annotation, an initializer on the declaration, or both.
 
 ```typical
 Session (
-	authentication
+	authentication is unknown
 	identifier is int
 )
 ```
 
-When a field has an initializer but no explicit type, its type is inferred from the initializer.
+When a field has an initializer but no explicit type, its type is inferred from the initializer. Assignments in a constructor use the field's declared or inferred type. A field with neither a type annotation nor an initializer receives a notice at its declaration.
 
 ```typical
 Status (
