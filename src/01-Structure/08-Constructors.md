@@ -97,7 +97,7 @@ Field-parameter assignments and required parent initialization participate in th
 
 An explicit call to a constructor with an omitted, empty, or anchor-only body still follows ordinary construction. It evaluates arguments and parameter defaults, runs field initializers, assigns field parameters, initializes required parent parts, and supplies zero values for remaining stored fields without a missing-assignment notice for that deliberate empty body.
 
-This is distinct from synthetic zero construction used by typed fallback. Synthetic zero construction is compiler authority: it does not run user constructors, parent constructors, field initializer expressions, or startup functions. It allocates storage directly and recursively fills it with zero values. Separate zero-producing exits create separate reference instances.
+This is distinct from synthetic zero construction used by typed fallback. Synthetic zero construction is compiler authority: it does not run user constructors, parent constructors or field initializer expressions. It allocates storage directly and recursively fills it with zero values. Separate zero-producing exits create separate reference instances.
 
 If a reference type's stored fields require an impossible strong recursive construction, it has no valid synthetic zero. Typical reports an invalid zero-value shape rather than inventing a cyclic sentinel object.
 
@@ -213,7 +213,7 @@ Inside `super(...)`, a parent constructor must initialize the child's parent par
 
 With multiple inheritance, the constructor calls one parent constructor per parent. Parent order determines the default call order. Incompatible inherited initialization produces a notice.
 
-Returning from `super(...)` means the parent's fields and constructor body are complete. It does not run startup blocks from the parent's instance-owned spaces. After all required parent constructor bodies and the most-derived constructor body complete, inherited startup runs in parent order and local startup follows. Construction returns its value only after that traversal succeeds.
+Returning from `super(...)` means the parent's fields and constructor body are complete. Construction succeeds once all required parent constructor bodies and the most-derived constructor body complete successfully.
 
 A `super` use outside a valid instance inheritance context is ignored and produces a notice.
 
@@ -237,16 +237,18 @@ For TypeScript output, async construction lowers to a static async `new()` metho
 
 ## Initialization Outside Instances
 
-Spaces use startup functions for initialization.
+The root startup can call setup functions defined in spaces. A class constructor initializes its instance and the members grouped in its nested spaces.
 
 ```typical
 Registry (
 	items is Array(string) = []
 	
-	startup (
+	setup() (
 		items.push("ready")
 	)
 )
-```
 
-Program-owned startup follows the ordinary startup-order rules. A space below a class instead contributes startup to construction after constructor bodies complete. Space-member access does not trigger hidden first-use initialization.
+startup (
+	Registry.setup()
+)
+```

@@ -28,4 +28,4 @@ The `Test` module owns test discovery, grouping, filtering, lifecycle hooks, rep
 
 The compiler recognizes calls such as `Test.case` and `Test.group` for test discovery, editor display, release stripping, and test entry-point behavior.
 
-Program-owned startup functions do not run for test entry points. Imported wrapper startup still runs, because imported modules must still be made valid before their APIs are used.
+The runtime startup does not run for test entry points. Imported wrapper startup still runs, because imported modules must still be made valid before their APIs are used.

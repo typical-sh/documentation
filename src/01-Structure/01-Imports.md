@@ -158,7 +158,7 @@ Each wrapper package version starts at most once. A startup dependency cycle pro
 
 Startup functions cannot return bombs. Attempting to do so produces a notice. If a bomb occurs at runtime, execution of that startup function stops.
 
-The compiler injects wrapper startup calls into the final generated Rust `main` before running project startup functions. Rust library crates do not provide the executed program entry point; the generated Typical wrapper supplies the startup hook and metadata.
+The compiler injects wrapper startup calls into the final generated Rust `main` before running the project’s runtime startup. Rust library crates do not provide the executed program entry point; the generated Typical wrapper supplies the startup hook and metadata.
 
 ## Invalid Imports And Recovery
 

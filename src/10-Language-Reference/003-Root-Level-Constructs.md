@@ -1,6 +1,8 @@
 # Root-Level Constructs
 
-The project root is the language's only unnamed space. It accepts imports, `declare` forms, functions, values, types, startup functions, child spaces, and child classes.
+The project root is the language's only unnamed space. It accepts imports, `declare` forms, functions, values, types, a startup function, child spaces, and child classes.
+
+Across the source files compiled together, you can declare one runtime `startup` and one compile-time `! startup`. Both declarations belong at the root.
 
 ## Imports
 

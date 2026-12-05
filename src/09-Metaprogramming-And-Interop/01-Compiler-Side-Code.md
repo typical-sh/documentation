@@ -103,7 +103,7 @@ The same syntax produces a different _shape_ of result depending on stage — a 
 
 ### Sealing
 
-A space stops accepting appends at the end of its `! startup` block, once there are no outstanding callbacks left to resolve. A generation timeout guards against run-on generation (e.g. a callback chain that never terminates) so sealing is always reached. After sealing, a space's contents are fixed and ordinary static typing proceeds against them as if they'd been declared directly.
+A space stops accepting appends at the end of the compilation unit’s `! startup` block, once there are no outstanding callbacks left to resolve. A generation timeout guards against run-on generation (e.g. a callback chain that never terminates) so sealing is always reached. After sealing, a space's contents are fixed and ordinary static typing proceeds against them as if they'd been declared directly.
 
 ## 5. Provenance via interpretation, not static analysis
 
@@ -129,5 +129,5 @@ Compile-time code isn't required to be referentially transparent itself — it's
 1. **Hole identity for template-generating functions.** A related but distinct pattern (a class definition with bare `!` holes standing in for constructor parameters, producing a portable, fillable class value) needs named holes if the same hole is meant to be reused at multiple positions (e.g. a field name reused in a method signature). A bare, unnamed `!` only works cleanly if each occurrence is guaranteed to be a distinct parameter.
 2. **Typed holes vs. raw AST.** Whether the "class with holes" produced by such a function should be a first-class typed value (a declared hole signature, checked before it's filled) rather than untyped syntax — the former stays consistent with Typical's "no escape hatches" goal; the latter risks the stringly-typed pitfalls of text-based macro systems.
 3. **Nested compile-time calls.** If compile-time code's output can itself contain further compile-time constructor or reflection calls, an expansion order needs to be chosen (single pass, fixpoint, explicit stage numbering) or ordering bugs of the kind proc-macro systems run into become possible.
-4. **Multiple entry points into one space.** If more than one `! startup` (or other compile-time entry point) can append into the same space, sealing has to wait for all contributors, and an ordering/determinism story is needed across them — the same class of problem as nested expansion, one level up.
+4. **Ordering generation.** Each compilation unit has at most one `! startup` block. It can call generation functions in the required order.
 5. **Compiler-side imports**. Should authors be able to `! import` code on the compiler side like they can on the runtime side?

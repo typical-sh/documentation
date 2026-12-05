@@ -287,7 +287,7 @@ Outer (
 // Bad's parent edge is rejected because Outer owns Bad.
 ```
 
-The same check catches indirect cycles across several classes and nested declarations. The compiler reports a notice and drops the invalid inheritance edge before expanding inherited nested surfaces. Sibling classes may inherit from one another when the combined graph remains acyclic. Spaces, fields, constructors, startup blocks, and runtime construction through an outer instance do not create static inheritance edges.
+The same check catches indirect cycles across several classes and nested declarations. The compiler reports a notice and drops the invalid inheritance edge before expanding inherited nested surfaces. Sibling classes may inherit from one another when the combined graph remains acyclic. Spaces, fields, constructors, and runtime construction through an outer instance do not create static inheritance edges.
 
 ## Invalid Instance Operations
 

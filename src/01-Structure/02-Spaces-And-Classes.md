@@ -1,6 +1,6 @@
 # Spaces and Classes
 
-Spaces are Typical's primary mechanism for organizing programs by responsibility. A space contains the declarations that collectively implement one responsibility and may contain classes, functions, values, types, startup functions, and nested spaces. Spaces may be nested to whatever depth the program's decomposition requires.
+Spaces are Typical's primary mechanism for organizing programs by responsibility. A space contains the declarations that collectively implement one responsibility and may contain classes, functions, values, types, and nested spaces. Spaces may be nested to whatever depth the program's decomposition requires.
 
 Spaces are not merely namespaces. Although they provide qualified names, avoiding naming collisions is not their primary purpose. Source files are likewise not part of this semantic structure: they do not create scopes or divide the program into components. Files are a storage and interchange detail; spaces express the program's architectural boundaries.
 
@@ -14,10 +14,10 @@ This classification applies independently at every depth. Adding a constructor t
 App (
 	run() (
 	)
-	
-	startup (
-		run()
-	)
+)
+
+startup (
+	App.run()
 )
 ```
 
@@ -185,7 +185,7 @@ console.log(item.name)
 
 Both spaces and classes may contain nested spaces, nested classes, and imports. Imports follow the ordinary ordering rules of their logical merged container.
 
-Only spaces may contain startup functions. Only classes may contain constructors.
+The `startup` function belongs at the root. Only classes may contain constructors.
 
 ## Storage Ownership
 

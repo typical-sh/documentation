@@ -45,7 +45,7 @@ result = total(value)
 
 The shape in the parameter describes the fields the function needs. A value with those fields and compatible types can be passed where that shape is expected.
 
-Named classes remain the way to define nominal objects with constructors, functions, inheritance, startup behavior, and long-lived API boundaries.
+Named classes remain the way to define nominal objects with constructors, functions, inheritance, and long-lived API boundaries.
 
 ## Access
 
