@@ -99,10 +99,11 @@ Eligible yield destinations are:
 
 Uncaptured loops are not yield destinations. Conditional bodies, match arms, standalone scopes, calls, conditions, and ordinary grouping parentheses are not yield destinations.
 
-An unqualified `yield` targets the nearest eligible destination. Use `yield to` followed by a visible captured loop label and the value to yield.
+An unqualified `yield` targets the nearest eligible destination. Use `yield to` followed by the current function's name or a visible enclosing captured loop's `as` label, then the value to yield.
 
 - `yield value` targets the nearest captured loop, or the current function when no captured loop encloses it.
 - `yield to outer value` targets the visible captured loop labeled `outer`.
+- `yield to produce value` targets the current function named `produce`, even inside a captured loop.
 
 ```typical
 produce() (
@@ -110,18 +111,19 @@ produce() (
 		innerValues = innerItems each innerItem as inner (
 			yield innerItem
 			yield to outer transform(innerItem)
+			yield to produce innerItem
 		)
 	)
 )
 ```
 
-The first yield appends to `innerValues`. The labeled yield appends to `outerValues`.
+The first yield appends to `innerValues`. The second appends to `outerValues`. The third emits to the caller and suspends `produce` with both loops still active.
 
 The function boundary is an eligible terminal destination rather than a boundary that invalidates lookup. A nested function, callback, or worker begins its own target sequence; `yield` never crosses into its enclosing function.
 
 Types manages each destination by identity and draws its visual connection.
 
-An operation whose named loop target is not visible, not captured, or not a loop produces a prominent notice. The entire operation is cooked: its operand is not evaluated, it emits nothing, it does not suspend, and it does not make the function a generator. Execution continues with the following expression. The compiler never retargets an invalid operation to another destination.
+An operation whose named target is invisible or ineligible produces a prominent notice. The compiler cooks the entire yield, skips operand evaluation, and continues with the following expression. A cooked yield emits nothing, never suspends, and has no effect on the function's generator classification.
 
 # Ping-Pong Functions
 

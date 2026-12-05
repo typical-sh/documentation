@@ -157,32 +157,28 @@ Fallback follows the actual return destination. A return captured by a nested ma
 
 # Return Targets
 
-`return` uses a zero-based outward target suffix:
-
-- `return` is the canonical spelling of `return.0` and targets the nearest eligible destination.
-- `return.1` targets the next eligible destination.
-- `return.2` targets the destination outside that.
+An unqualified `return` targets the nearest eligible destination. Use `return to` followed by the current function's name or the `as` label of a visible enclosing captured match or standalone scope. The return value, when present, follows the target name.
 
 ```typical
 resolve(value is string) returns Result (
 	local = value matches (
 		"local" return makeLocalResult()
-		"global" return.1 makeFunctionResult()
+		"global" return to resolve makeFunctionResult()
 	)
 	
 	return normalize(local)
 )
 ```
 
-Inside the captured match, `return` supplies `local`, while `return.1` exits `resolve`.
+Inside the captured match, `return` supplies `local`, while `return to resolve` exits `resolve`.
 
-Eligible captured matches and standalone scopes are counted from nearest to outermost. The current function is the terminal destination. Loops, uncaptured matches, uncaptured standalone scopes, conditional bodies, match arms, calls, conditions, and ordinary grouping parentheses do not count.
+The current function is the terminal destination. Loops, uncaptured matches, uncaptured standalone scopes, conditional bodies, match arms, calls, conditions, and ordinary grouping parentheses are ineligible.
 
-A nested function, callback, worker, or other function-like body starts its own target sequence. `return` never crosses that boundary into an enclosing function.
+A nested function, callback, worker, or other function-like body starts its own target lookup. `return` never crosses that boundary into an enclosing function.
 
-A suffix is a literal nonnegative decimal integer. Types manages the destination by identity, draws its visual connection, removes leading zeros, canonicalizes `.0` to the unsuffixed spelling, and rewrites the depth when connected code moves.
+Types manages each destination by identity and draws its visual connection.
 
-An operation whose requested depth has no destination produces a prominent notice. The entire return is cooked: its operand is not evaluated, no control transfer occurs, and execution continues with the following expression. The compiler never clamps an invalid depth to another destination.
+An operation whose named target is invisible or ineligible produces a prominent notice. The compiler cooks the entire return, skips operand evaluation and control transfer, and continues with the following expression.
 
 # Iterator Cleanup
 
