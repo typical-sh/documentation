@@ -198,6 +198,24 @@ Combined is Left, Right (
 
 Typical does not have abstract classes, abstract constructors, or abstract members. A declaration without a constructor remains a space. Bodyless functions and members are ordinary incomplete declarations with fallback behavior, not descendant implementation requirements.
 
+## Constructor Parameter Spread
+
+Use `...super` in a bodyless derived constructor to include its direct parents' constructor parameters and forward the supplied values automatically.
+
+```typical
+Animal (
+	constructor(name is string, weight is int = 10)
+)
+
+Bunny is Animal (
+	constructor(...super, weight is int = 20)
+)
+```
+
+`Bunny("Juniper")` forwards the name and a weight of `20` to `Animal`. The first occurrence of a parameter name fixes its position. A local redeclaration can refine the type or replace the default in place. Leave out `= 20` to inherit the default, provided it fits the resulting type.
+
+`...super` can appear anywhere in the runtime parameter list. Parents contribute their parameters in inheritance order, and same-name parameters share one argument that must fit every receiving parent. If parents disagree on whether a parameter is optional, explicitly declaring it required resolves the disagreement. The effective signature puts required parameters first, optional parameters next, and at most one rest parameter last.
+
 ## Nested Class Refinement
 
 An inherited nested class keeps its declaration identity. A local same-name nested class refines it through inheritance rather than replacing it with an unrelated type. The local declaration must first be a class under the ordinary classification rule: a constructorless declaration with no inheritance clause remains a paired space instead.
