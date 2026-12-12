@@ -2,6 +2,8 @@
 
 The project root is the language's only unnamed space. It accepts imports, `declare` forms, functions, values, types, a startup function, child spaces, and child classes.
 
+Values declared directly in the project root are immutable. A root declaration written with `is var` receives a notice and is treated as immutable across all source files. Named spaces and classes can own mutable fields. Functions, including `startup`, can declare mutable locals. Use `globalThis.name` to access a root member explicitly.
+
 Across the source files compiled together, you can declare one runtime `startup` and one compile-time `! startup`. Both declarations belong at the root.
 
 ## Imports

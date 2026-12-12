@@ -129,15 +129,15 @@ An operation whose named target is invisible or ineligible produces a prominent 
 
 A runnable `yield` lexically targeting the current function statically makes that function a generator, which Typical presents as a 🏓 ping-pong function. This does not depend on whether the yield executes at runtime. Loop-targeting and cooked yields do not affect the containing function's kind.
 
-A function may also declare generator status in its signature without relying on an implementation body.
+A function's generator status and yielded type are inferred from runnable function-targeting `yield` expressions in its body.
 
 ```typical
-values() returns yield int
+values() (
+	yield 1
+)
 ```
 
-When a function has an implementation body, this explicit spelling is optional if a runnable function-targeting `yield` already infers the same generator kind. When the body is omitted, the `yield` annotation supplies the generator classification and element type.
-
-Types draws the 🏓 function treatment and a non-editable `yields` chip in its signature presentation. `returns` and `yields` are derived editor chips rather than serialized or editable keywords. The broader syntax for explicit and inferred function result types is defined with function signatures.
+The editor may decorate a generator's signature with 🏓 and its inferred yield type.
 
 The underlying protocol uses the familiar `Generator(TYieldType)`, `Iterator`, and `Iterable` terminology. Ping-pong is the human-facing Typical name, as `one case of` is the human-facing name for an algebraic data type.
 
@@ -146,8 +146,6 @@ The `Yield` type is the union of the operands of every reachable function-target
 ## Calling And Advancing
 
 Calling a ping-pong function creates one suspended `Generator(TYieldType)` execution. The body does not begin until its first `next()` call.
-
-Calling a bodyless ping-pong function creates an empty generator. Its first `next()` returns `done()` and emits no zero element.
 
 The generator:
 

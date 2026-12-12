@@ -219,14 +219,14 @@ Function expressions use related syntax, but they are covered separately. This p
 
 A runnable `yield` targeting its current function statically makes that function a generator. Typical presents generator functions as 🏓 ping-pong functions.
 
-A function may also declare generator status without an implementation by writing `returns yield Type` in the signature.
+A generator is inferred from its body; generator status cannot be declared in a return type.
 
 ```typical
-values() returns yield int
+values() (
+	yield 1
+)
 ```
 
-A bodyless generator returns an empty generator. Its first `next()` reports completion and emits no element. When an implementation body is present, generator classification can still be inferred from a runnable function-targeting `yield`.
-
-Calling one returns a lazy `Generator(TYieldType)` whose body begins on its first `next()` call. Types draws the 🏓 treatment and presents the function's primary result using a non-editable `yields` chip rather than the ordinary `returns` chip. These chips are derived editor presentation, not serialized keywords.
+Calling one returns a lazy `Generator(TYieldType)` whose body begins on its first `next()` call. The editor may decorate its signature with 🏓 and a derived yield type. These are presentation only, not language syntax.
 
 Typical generator terminology and protocol types remain `Generator`, `Iterator`, and `Iterable`; ping-pong is the human-facing name. See [[07-Yield]].

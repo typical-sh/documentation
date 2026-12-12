@@ -61,7 +61,7 @@ Panel (
 Panel (
 	constructor
 	readTitle() returns string (
-		return title
+		return this.title
 	)
 )
 ```
@@ -151,7 +151,7 @@ Pairing does not change storage ownership. At program scope, the space is the fa
 App (
 	Panel (
 		constructor() (
-			Item.count = 0
+			this.Item.count = 0
 		)
 
 		Item (
@@ -162,9 +162,9 @@ App (
 		)
 
 		Item (
-			count is int
+			count is var int
 			increment() (
-				count += 1
+				this.Item.count += 1
 			)
 		)
 	)
@@ -217,10 +217,10 @@ Counter (
 		count is var int = 0
 	)
 	bump() (
-		In.count += 1
+		this.In.count += 1
 	)
 	read() returns int (
-		return In.count
+		return this.In.count
 	)
 )
 
@@ -296,9 +296,28 @@ App (
 
 ## Member Name Lookup
 
-Inside a space or class, a member may be named without a qualifier. Name lookup checks local bindings and parameters first, then members of the current space or class, then names in enclosing scopes. An inherited class member is a member of the current class for this purpose. Lookup proceeds upward only; it does not search sibling or descendant spaces. A nearer binding shadows an outer one even when it is unsuitable for the attempted operation.
+Qualify reads, writes and calls to runtime members of named spaces and classes, including in member initializers and recursive calls. In a program-owned space, `this` qualifies the immediate space. To reach an enclosing space, use its name. A missing member produces a notice at the access. An unsuitable member, such as an immutable write target, produces a notice there too.
 
-Within a class instance boundary, including inside any of its spaces, `this` is the owning class instance. Spaces add lexical scopes without adding receivers. Entering a nested class changes `this` to the nested instance. Use `this` when a local or parameter hides an instance member; grouped members retain their full path, such as `this.In.count`.
+Bare names can refer to locals, parameters and visible root declarations. Use `globalThis.name` to select a member of the implicit project root explicitly, even when a local has the same name.
+
+```typical
+amount = 10
+
+Settings (
+	amount is var = 20
+	Display (
+		amount is var = 30
+		update() (
+			amount = 1              // Declares a local constant.
+			this.amount = amount    // Writes Settings.Display.amount.
+			Settings.amount = 2     // Writes the enclosing space member.
+			return globalThis.amount
+		)
+	)
+)
+```
+
+Within a class instance boundary, including inside its grouping spaces, `this` is the owning instance. Grouped members retain their full path, such as `this.In.count`. Entering a nested class changes the receiver to the nested instance.
 
 Nesting a class inside another class does not make either instance available to the other. Code cannot reach an enclosing class's instance members without an explicitly stored or passed reference, and an outer instance cannot reach a nested class's instance members without constructing or receiving a nested instance. Program-owned declarations remain available through ordinary lexical lookup and qualification.
 

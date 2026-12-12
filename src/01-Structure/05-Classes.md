@@ -8,11 +8,11 @@ User (
 		this.name = name
 	)
 	
-name is string
+	name is string
 	
-displayName() returns string (
-	return name
-)
+	displayName() returns string (
+		return this.name
+	)
 )
 ```
 

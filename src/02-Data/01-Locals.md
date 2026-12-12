@@ -19,7 +19,7 @@ A selection may capture a direct immutable literal value, but not a computed ini
 
 ## Earlier Local Design Notes
 
-Identifiers are always immutable. Typical also doesn't support variable shadowing. Therefore, we can support emoji-based variable declarations, like so:
+Locals are immutable by default. Inner blocks may shadow immutable locals. Therefore, we can support emoji-based variable declarations, like so:
 
 ```typical
 🥚 x = 1
@@ -104,7 +104,7 @@ Constructor parameters are ordinary local bindings inside the constructor body. 
 Baz (
 	constructor(a is int, b is int) (
 		this.a = a
-		In.b = b
+		this.In.b = b
 	)
 	
 	a is int
@@ -118,6 +118,10 @@ baz = Baz(1, 2)
 console.log(baz.a)
 // baz.In.b: notice.
 ```
+
+## Local declarations and writes
+
+Inside a function, bare `x = value` writes an existing mutable local or parameter visible in that function. Otherwise it declares an immutable local, subject to the same-scope duplicate rule below. A nested function starts its own scope for writes. Qualify member writes, for example `this.x = value` or `Settings.x = value`.
 
 # Shadowing
 

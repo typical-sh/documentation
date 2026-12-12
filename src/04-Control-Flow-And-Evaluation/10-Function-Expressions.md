@@ -131,9 +131,11 @@ addOffsetFn = (value is int) => value + offset
 Hidden shared mutable captures are invalid for escaping function expressions. Put mutable state in an explicit field or object, or pass it as an argument.
 
 ```typical
-count is var int = 0
-readCountFn = () => count
-// Invalid if readCountFn can escape: hidden shared mutable capture.
+makeReader() (
+	count is var int = 0
+	// Notice: hidden shared mutable capture.
+	return () => count
+)
 ```
 
 A function expression may edit through an explicitly captured editable object when that object is the state container.

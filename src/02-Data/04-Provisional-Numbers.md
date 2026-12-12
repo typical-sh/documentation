@@ -42,6 +42,8 @@ double = 1.25ff
 
 The compiler revises a provisional number when later operations require another concrete representation.
 
+Inside a function body:
+
 ```typical
 x is var numeric = 0
 x += getInt16()
@@ -49,6 +51,8 @@ x += getInt16()
 // > i16
 console.log(getPrimitiveTypeName(x))
 ```
+
+Inside a function body:
 
 ```typical
 x is var numeric = 0
@@ -135,6 +139,8 @@ write(value is any) (
 ```
 
 A provisional value may also be tested against its currently selected concrete primitive. The result is determined statically for a given compilation.
+
+Inside a function body:
 
 ```typical
 x is var numeric = 0

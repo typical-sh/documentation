@@ -11,7 +11,7 @@ Panel (
 		count is var int = 0
 	)
 	count() returns int (
-		return In.count
+		return this.In.count
 	)
 )
 

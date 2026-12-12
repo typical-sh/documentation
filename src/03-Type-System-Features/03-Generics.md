@@ -142,6 +142,8 @@ animals is Animal[] = dogs
 
 `var` permits rebinding and does not change variance.
 
+Inside a function body:
+
 ```typical
 animals is var Animal[] = dogs
 animals = [Cat()]

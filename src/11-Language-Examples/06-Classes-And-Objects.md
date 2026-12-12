@@ -15,7 +15,7 @@ Point (
 	)
 	
 	distanceSquared() returns int (
-		return x * x + y * y
+		return this.x * this.x + this.y * this.y
 	)
 )
 ```
@@ -33,7 +33,7 @@ Counter (
 	)
 	
 	advanced(amount is int) returns Counter (
-		return Counter(value + amount)
+		return Counter(this.value + amount)
 	)
 )
 
@@ -56,7 +56,7 @@ Animal (
 	)
 	
 	description() returns string (
-		return name
+		return this.name
 	)
 )
 
@@ -86,7 +86,7 @@ LineItem (
 	)
 	
 	total() returns int (
-		return price
+		return this.price
 	)
 )
 

@@ -395,6 +395,8 @@ Numbers, booleans, objects, and other non-string values do not acquire implicit 
 
 Strings are immutable. `+=` creates a new value and reassigns a mutable binding; it does not modify existing string storage.
 
+Inside a function body:
+
 ```typical
 text is var string = "a"
 text += "b"
