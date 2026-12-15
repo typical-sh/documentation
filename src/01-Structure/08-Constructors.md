@@ -248,7 +248,7 @@ Registry (
 	)
 )
 
-startup (
-	Registry.setup()
-)
+package {
+	start = Registry.setup()
+}
 ```

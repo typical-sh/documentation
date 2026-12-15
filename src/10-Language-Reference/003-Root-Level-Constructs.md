@@ -1,10 +1,10 @@
 # Root-Level Constructs
 
-The project root is the language's only unnamed space. It accepts imports, `declare` forms, functions, values, types, a startup function, child spaces, and child classes.
+The project root is the language's only unnamed space. It accepts imports, `declare` forms, functions, values, types, a package, child spaces, and child classes.
 
-Values declared directly in the project root are immutable. A root declaration written with `is var` receives a notice and is treated as immutable across all source files. Named spaces and classes can own mutable fields. Functions, including `startup`, can declare mutable locals. Use `globalThis.name` to access a root member explicitly.
+Values declared directly in the project root are immutable. A root declaration written with `is var` receives a notice and is treated as immutable across all source files. Named spaces and classes can own mutable fields. Functions can declare mutable locals. Use `globalThis.name` to access a root member explicitly.
 
-Across the source files compiled together, you can declare one runtime `startup` and one compile-time `! startup`. Both declarations belong at the root.
+The root may contain one package definition. A package may omit `start` when it describes a library.
 
 ## Imports
 
@@ -28,9 +28,9 @@ declare import ModuleName [features Feature...] [version Semver]
 
 Imports and `declare import` forms precede all other semantic root members. Comments and anchors may precede or occur between them.
 
-## Targets
+## Packages
 
-The project root accepts `declare target` with a lowercase backend name and an optional configuration object. See [[02-Target-Configuration]] for scope, output paths, and backend options.
+The project root accepts a `package` object. See [[02-Target-Configuration]] for package scope, output paths, languages, and start expressions.
 
 ## Selections
 

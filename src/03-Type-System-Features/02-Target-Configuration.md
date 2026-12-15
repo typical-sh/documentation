@@ -1,84 +1,65 @@
-# Target Configuration
+# Package Configuration
 
-`declare target` selects a backend and configures the output for a space.
+`package` selects and configures one output package for a space. A space may
+contain at most one package definition. A later package definition in the same
+logical space is ignored and produces a notice.
 
 ```typical
-declare target swift {
-	path = "../src-swift",
-	options = {}
-}
-
-declare target rust {
-	path = "../src-rust",
-	options = {}
+package {
+	path = "../src-rust"
+	language = "rust"
+	start = main()
 }
 ```
 
-The backend name is an all-lowercase identifier. Backend implementations define their own options; the language does not enumerate the available backends or standardize their option fields. Backends are included in the compiler.
+The package body follows ordinary object-literal rules. The compiler applies an
+internal package shape to recognize package properties. Supported language
+strings are `"javascript"`, `"typescript"`, and `"rust"`.
 
 ## Optional Configuration
 
-The configuration object and both fields are optional.
+`path`, `language`, and `start` are optional.
 
 ```typical
-declare target swift
-
-declare target rust {
-	options = {}
+package {
+	language = "typescript"
 }
 ```
 
-If `path` is omitted, the compiler chooses an output directory. If `options` is omitted, the backend uses its default options.
+If `path` is omitted, the compiler chooses an output directory. If `language` is
+omitted, it defaults to `"javascript"`. `language = "javascript"` is
+equivalent to omitting it. If `start` is omitted, the package is a library.
 
-When supplied, `path` is a literal string and `options` is an object literal. Configuration values may be strings, numbers, booleans, or selections from compiler-defined `one of` types provided for configuration. Configuration does not evaluate expressions or perform computation.
+`path` and `language` are literal strings. `start` is an expression. A
+parenthesized scope expression may contain multiple startup operations.
 
 ## Scope and Target Selection
 
-Targets may be declared at the project root or in spaces at any nesting depth. A target selects the declarations in its containing space and descendants, subject to nested target declarations. It creates no runtime binding.
+Packages may be declared at the project root or in spaces at any nesting depth.
+A package owns the declarations in its containing space and descendants. A
+package definition is not valid directly in a class or function.
 
-A target declaration directly in a class or function produces a notice and has no target-selection effect. If its containing space becomes a class, that declaration becomes invalid.
+A package definition directly in a class or function produces a notice and has
+no package-selection effect.
 
-Different backends declared in one logical space form its target set. Shared source targeting several backends is compiled separately for each.
+A descendant inside a package remains owned by that package. Code defined
+outside packages can be reached by multiple packages and compiled independently
+for each output.
 
-```typical
-Common (
-	declare target typescript
-	declare target rust
-
-	Record (
-		constructor
-		name is string
-	)
-)
-```
-
-A descendant without target declarations inherits the nearest enclosing target set and its complete configurations. A descendant with explicit target declarations replaces that set. Its explicit configurations do not merge with ancestor configurations; omitted option fields use backend defaults.
-
-A space with neither explicit nor inherited targets produces no output. This is valid: a space may describe a shape without requesting generated code.
+A space with neither an explicit package nor package ownership produces no
+output. This is valid: a space may describe a shape without requesting generated
+code.
 
 ## Output Paths
 
-`path` names the directory receiving generated source and associated build metadata. Each backend defines the layout beneath it and any subsequent build steps. It does not name the final executable.
+`path` names the directory receiving generated source and associated build
+metadata. Each language defines the layout beneath it and any subsequent build
+steps. It does not name the final executable.
 
 Relative paths resolve against the Typical project root. Absolute paths are accepted. Normalize `.` and `..` when identifying destinations; parent-directory destinations such as `../src-rust` are allowed. Source storage and the compiler's working directory do not change path resolution.
 
-If two spaces independently target the same directory, report a notice and suppress one competing output. Which output is suppressed is unspecified. Descendants inheriting one target configuration contribute to that output rather than creating competing destinations.
+If two packages independently target the same directory, report a notice and
+suppress one competing output. Which output is suppressed is unspecified.
 
-## Backend Configuration
-
-Backend-specific options are documented with their respective backend. The following entries collect older backend-specific declarations for reassessment; their replacement option names and behavior have not yet been settled.
-
-### Rust
-
-| Earlier declaration | Earlier intent |
-| --- | --- |
-| `declare noRustStandardLibrary` | Omit the Rust standard library from output. |
-| `declare external` | Preserve a function's name for foreign-function linkage, previously described using Rust's `no_mangle`. |
-
-### TypeScript / ECMA
-
-| Earlier declaration | Earlier intent |
-| --- | --- |
-| `declare noEcmaStandardLibrary` | Omit ECMA-262 built-ins from compilation output. |
-
-GPU targeting, WebAssembly targeting, and the worker restriction also need reassessment for backend configuration. Their existing scoped forms remain listed in [[01-Declare]] until their placement and behavior are resolved. Type-local layout declarations, including packing, alignment, byte order, and selection representation, continue to describe the affected type.
+Backend-specific package properties may be added as language contracts are
+defined. Type-local layout declarations continue to describe the affected type.

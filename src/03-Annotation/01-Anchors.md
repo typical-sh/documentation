@@ -87,7 +87,7 @@ An **uncertain anchor** is an accepted anchor whose wording cannot be reliably c
 
 The compiler may use light natural-language classification to distinguish these forms. The classification is compiler-visible, but it is not expressed with additional source syntax.
 
-Imperative anchors may appear only inside executable bodies: functions, constructors, and startup functions. Declarative anchors may appear in structural or executable contexts according to the ordinary placement rules for anchors. Field anchor bodies and other anchor-only structural bodies do not admit imperative anchors, because they do not execute.
+Imperative anchors may appear only inside executable bodies: functions, constructors, and package start expressions. Declarative anchors may appear in structural or executable contexts according to the ordinary placement rules for anchors. Field anchor bodies and other anchor-only structural bodies do not admit imperative anchors, because they do not execute.
 
 ## Semantic Islands
 
@@ -176,7 +176,6 @@ The following constructs may own anchors:
 
 - Spaces, including the implicit root space
 - Functions
-- Startup functions
 - Classes
 - Fields, when written in expanded form
 - Extensions

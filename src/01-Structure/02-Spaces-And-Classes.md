@@ -16,9 +16,9 @@ App (
 	)
 )
 
-startup (
-	App.run()
-)
+package {
+	start = App.run()
+}
 ```
 
 This `App` is a space because it has no constructor and no inheritance clause. Its members are accessed directly through the space name:

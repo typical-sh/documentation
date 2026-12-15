@@ -84,8 +84,8 @@ RuntimeObject (
 App (
 )
 
-// ! startup gives you a compile-time entry point
-! startup (
+// Compile-time construction is illustrated here; it is not a package entry point.
+compileTimeBuild() (
 	ro = 🏗️ RuntimeObject()
 	ro.fields.push(Field("description", string))
 	App.append(ro)
@@ -103,17 +103,17 @@ The same syntax produces a different _shape_ of result depending on stage — a 
 
 ### Sealing
 
-A space stops accepting appends at the end of the compilation unit’s `! startup` block, once there are no outstanding callbacks left to resolve. A generation timeout guards against run-on generation (e.g. a callback chain that never terminates) so sealing is always reached. After sealing, a space's contents are fixed and ordinary static typing proceeds against them as if they'd been declared directly.
+A space stops accepting appends once there are no outstanding callbacks left to resolve. A generation timeout guards against run-on generation (e.g. a callback chain that never terminates) so sealing is always reached. After sealing, a space's contents are fixed and ordinary static typing proceeds against them as if they'd been declared directly.
 
 ## 5. Provenance via interpretation, not static analysis
 
-Because `! startup` blocks and other compile-time code are **run by an interpreter** rather than compiled opaquely, the compiler observes every step of construction as it happens: every 🏗️-marked constructor call, every mutation (`ro.fields.push(...)`), every `append`. This gives a complete, literal chain of history from the compile-time code that initiated a value to wherever it landed in the final program — recorded as the run happens, not reconstructed afterward.
+Compile-time code is **run by an interpreter** rather than compiled opaquely, so the compiler observes every step of construction as it happens: every 🏗️-marked constructor call, every mutation (`ro.fields.push(...)`), every `append`. This gives a complete, literal chain of history from the compile-time code that initiated a value to wherever it landed in the final program — recorded as the run happens, not reconstructed afterward.
 
 This is a materially different (and easier) problem than the one the generation-chain document originally posed. That document assumed provenance would have to be **static** — given a piece of generated output, work backward through the generator's source to find the rule that must have emitted it. That's tractable for template-shaped generation but breaks down for arbitrary reflection, where there's no clean rule-to-output mapping to point at.
 
 Interpreted execution sidesteps the inverse problem entirely: the compiler already knows what produced a value, because it watched the value get produced. This is what makes unrestricted compile-time construction compatible with Types's fault-localization goals — the power and the traceability are no longer in tension, because traceability doesn't depend on the generation being structured. It depends on the compiler being the one executing it, step by step, with a record kept.
 
-This also means the trace shown to a reviewer is a property of one run, not a static property of the generator — if a `! startup` block branches on something that can vary between runs, the chain-of-history view is a debugging/replay artifact tied to that run, not something Types can present without having executed the generator at least once.
+This also means the trace shown to a reviewer is a property of one run, not a static property of the generator — if compile-time code branches on something that can vary between runs, the chain-of-history view is a debugging/replay artifact tied to that run, not something Types can present without having executed the generator at least once.
 
 ## 6. Why two different restrictions solve two different problems
 
@@ -129,5 +129,5 @@ Compile-time code isn't required to be referentially transparent itself — it's
 1. **Hole identity for template-generating functions.** A related but distinct pattern (a class definition with bare `!` holes standing in for constructor parameters, producing a portable, fillable class value) needs named holes if the same hole is meant to be reused at multiple positions (e.g. a field name reused in a method signature). A bare, unnamed `!` only works cleanly if each occurrence is guaranteed to be a distinct parameter.
 2. **Typed holes vs. raw AST.** Whether the "class with holes" produced by such a function should be a first-class typed value (a declared hole signature, checked before it's filled) rather than untyped syntax — the former stays consistent with Typical's "no escape hatches" goal; the latter risks the stringly-typed pitfalls of text-based macro systems.
 3. **Nested compile-time calls.** If compile-time code's output can itself contain further compile-time constructor or reflection calls, an expansion order needs to be chosen (single pass, fixpoint, explicit stage numbering) or ordering bugs of the kind proc-macro systems run into become possible.
-4. **Ordering generation.** Each compilation unit has at most one `! startup` block. It can call generation functions in the required order.
+4. **Ordering generation.** Compile-time generation needs an explicit ordering model when multiple generation functions are involved.
 5. **Compiler-side imports**. Should authors be able to `! import` code on the compiler side like they can on the runtime side?

@@ -118,9 +118,11 @@ Settings (
 Offset is one of (-1, null)
 Reply is one of ({ code = 1 })
 
-startup (
-	x = Offset.-1
-	y = Offset.null
-	z = Reply.{ code = 1 }
-)
+package {
+	start = (
+		x = Offset.-1
+		y = Offset.null
+		z = Reply.{ code = 1 }
+	)
+}
 ```

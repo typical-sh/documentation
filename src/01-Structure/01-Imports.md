@@ -120,7 +120,7 @@ Quoted package names are an escape hatch, not the ordinary package syntax. They 
 
 Imports and `declare import` forms must precede every other semantic member of their containing space or class. Comments and anchors may precede or appear between them.
 
-The implicit project-root space and every explicit space and class follow the same rule. Functions, startup functions, control-flow blocks, and other runtime constructs cannot contain imports.
+The implicit project-root space and every explicit space and class follow the same rule. Functions, package start expressions, control-flow blocks, and other runtime constructs cannot contain imports.
 
 An import in the implicit root space is visible project-wide. An import in an explicit space or class belongs to that logical merged declaration and is visible to all of its structural contributions and descendants. Source files do not create lexical scopes and are not included through import syntax. Aliases and inherited imports follow the structural containment hierarchy.
 
@@ -146,19 +146,13 @@ Generated wrappers expose Rust APIs through wrapper generation rather than sourc
 
 An imported module binding cannot be exported or re-exported. Only items explicitly defined within a space or class may be exported from it.
 
-## Startup
+## Package Start
 
-Wrapper metadata may define a generated startup function. Every valid wrapper imported anywhere in the compiled project participates in eager startup, even when its binding is unused or appears inside an otherwise unused space or class. Lexical scope controls visibility, not initialization. The same behavior applies to test entry points.
-
-Startup functions are synchronous and cannot use `await`. A module that requires asynchronous or fallible initialization must expose an ordinary function for project startup function code to call explicitly.
-
-Startup functions should be independent. When static analysis finds that one startup function accesses another imported module, the compiler records a dependency and topologically orders the generated calls. Independent startup functions have no semantic order, and programs must not rely on incidental emitted order.
-
-Each wrapper package version starts at most once. A startup dependency cycle produces notices; every startup function in the cyclic component is short-circuited through `unknowable` recovery.
-
-Startup functions cannot return bombs. Attempting to do so produces a notice. If a bomb occurs at runtime, execution of that startup function stops.
-
-The compiler injects wrapper startup calls into the final generated Rust `main` before running the project’s runtime startup. Rust library crates do not provide the executed program entry point; the generated Typical wrapper supplies the startup hook and metadata.
+An imported Typical package may define its own `package` object and `start`
+expression. Package start expressions are synchronous, run in depth-first
+dependency order, and execute at most once per package. A dependency cycle
+produces notices and short-circuits the cyclic starts through `unknowable`
+recovery.
 
 ## Invalid Imports And Recovery
 

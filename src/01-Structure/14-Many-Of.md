@@ -16,9 +16,9 @@ foo(d is Direction) (
 	console.log(d)
 )
 
-startup (
-	foo(Direction.up)
-)
+package {
+	start = foo(Direction.up)
+}
 ```
 
 Authors can choose to specify values, allow them to be inferred by the compiler, or mix explicit and inferred values. A named entry may also be assigned a composite of other entries from the same `many of` using `and`.
