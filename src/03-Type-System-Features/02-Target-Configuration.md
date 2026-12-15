@@ -56,22 +56,6 @@ A descendant without target declarations inherits the nearest enclosing target s
 
 A space with neither explicit nor inherited targets produces no output. This is valid: a space may describe a shape without requesting generated code.
 
-## Repeated Declarations
-
-Several declarations for the same backend in one logical space merge their configuration objects using shallow copy-over behavior, like `Object.assign`. Later supplied fields replace earlier fields; omitted fields preserve earlier values. A supplied `options` object replaces the earlier `options` object rather than recursively merging it.
-
-```typical
-declare target rust {
-	path = "../src-rust"
-}
-
-declare target rust {
-	options = {}
-}
-```
-
-These declarations select one Rust target with the supplied path and options. The rule also applies to fragments contributing to the same logical space.
-
 ## Output Paths
 
 `path` names the directory receiving generated source and associated build metadata. Each backend defines the layout beneath it and any subsequent build steps. It does not name the final executable.
