@@ -1,4 +1,4 @@
-# Package Configuration
+# Packages
 
 `package` selects and configures one output package for a space. A space may
 contain at most one package definition. A later package definition in the same

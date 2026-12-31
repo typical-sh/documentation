@@ -30,7 +30,7 @@ Imports and `declare import` forms precede all other semantic root members. Comm
 
 ## Packages
 
-The project root accepts a `package` object. See [[02-Target-Configuration]] for package scope, output paths, languages, and start expressions.
+The project root accepts a `package` object. See [[02-Packages]] for package scope, output paths, languages, and start expressions.
 
 ## Selections
 

@@ -35,7 +35,7 @@ Files store source. The logical parent, name and declaration kind determine whic
 
 Imports belong to the logical merged container. Identical imports may coalesce. Conflicting aliases or package versions in the same container produce notices.
 
-Target declarations also belong to the logical merged space. Repeated configurations for the same backend merge with shallow copy-over behavior. See [[02-Target-Configuration]].
+Target declarations also belong to the logical merged space. Repeated configurations for the same backend merge with shallow copy-over behavior. See [[02-Packages]].
 
 ## Names and Nesting
 

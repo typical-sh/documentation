@@ -3,7 +3,7 @@
 A foreign function body lets you declare a function in Typical and write its entire implementation in another language. The first supported language is TypeScript.
 
 ```typical
-isNegative(arg is i8) is typescript returns boolean (
+isNegative(arg is i8) returns boolean is typescript (
 	return arg < 0;
 )
 ```
@@ -12,9 +12,9 @@ Typical callers use `isNegative` like any other function. Typical checks calls a
 
 ## Reading the body
 
-Write `is` and the language name after the parameter list and before `returns`. The name `typescript` has special meaning in this position and remains available as an ordinary identifier elsewhere.
+Write `returns` and the Typical return type first, then `is` and the language name. The name `typescript` has special meaning in this position and remains available as an ordinary identifier elsewhere.
 
-The opening parenthesis follows the return type on the same line. Under the proposed closing rule, the first line containing only `)` and optional spaces or tabs ends the body. Indentation is unrestricted. Typical captures the intervening text verbatim, so this rule also applies inside multiline strings and comments. Keep the closing parenthesis of a multiline TypeScript call on a line with another token, such as `);`.
+The opening parenthesis follows the language name on the same line. Under the proposed closing rule, the first line containing only `)` and optional spaces or tabs ends the body. Indentation is unrestricted. Typical captures the intervening text verbatim, so this rule also applies inside multiline strings and comments. Keep the closing parenthesis of a multiline TypeScript call on a line with another token, such as `);`.
 
 ## Package selection
 
