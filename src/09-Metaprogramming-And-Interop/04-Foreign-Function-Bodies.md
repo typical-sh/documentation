@@ -20,7 +20,7 @@ The opening parenthesis follows the language name on the same line. Under the pr
 
 Each package that reaches the function must match its body language. A shared function with a TypeScript body can compile into a TypeScript package. If a Rust package also reaches it, that package reports a missing Rust implementation.
 
-The proposed package syntax uses a bare language name, as in `package { language = typescript }`. TypeScript becomes the default output language. To produce JavaScript, transpile the generated TypeScript package.
+The package syntax puts the language name in the package header, as in `package typescript { ... }`. TypeScript becomes the default output language. To produce JavaScript, transpile the generated TypeScript package.
 
 ## Using Typical values from TypeScript
 
