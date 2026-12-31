@@ -230,7 +230,7 @@ Panel (
 	Item (
 		constructor
 	)
-	createItem() returns Panel.Item (
+	createItem() returns Item (
 		return this.Item()
 	)
 )
@@ -239,7 +239,7 @@ panel = Panel()
 item = panel.createItem()
 ```
 
-The second `Item` fragment supplies the constructor for the first. Every `Panel` instance exposes the same `Panel.Item` type. Construction requires an owning instance and protected access. See [[16-Visibility]].
+The second `Item` fragment supplies the constructor for the first. Any caller with a `Panel` instance can call `panel.Item()` directly. The return type `Item` is in scope inside `Panel`. Outside it, both construction and `panel.createItem()` infer the same type. See [[16-Visibility]].
 
 ## Nested Class Refinement
 
@@ -276,7 +276,7 @@ Combined is Left Right (
 	Item is Extra (
 		constructor
 	)
-	createItem() returns Combined.Item (
+	createItem() returns Item (
 		return this.Item()
 	)
 )
@@ -293,36 +293,13 @@ example() (
 )
 ```
 
-Declaration-qualified nested class paths such as `Left.Item` are valid in type positions. They name a type and do not construct it. Runtime construction still requires an instance of the class that owns the nested declaration.
-
-A protected nested class may be used as an inheritance parent only where authority over its containing class's protected route is available. Code outside that structural or nominal class family may name the type in annotations and use returned values, but it may not derive a public constructor from that nested class.
-
-```typical
-Panel (
-	constructor
-	Item (
-		constructor
-		name is string = "subject"
-	)
-	createItem() returns Panel.Item (
-		return this.Item()
-	)
-)
-
-CustomPanel is Panel (
-	Item (
-		constructor
-	)
-)
-```
-
-At the root, `Replica is Panel.Item (...)` would produce a notice because the root lacks protected access to `Panel.Item`.
+Refinement follows inheritance between the enclosing classes. An unrelated class cannot use an instance-side nested class as a parent. For example, `Replica is Left.Item (...)` looks for `Item` on the singular side of `Left`. The instance-side declaration above cannot satisfy that lookup.
 
 A nested class does not implicitly receive an enclosing class's generic constructor arguments. It declares and receives its own generic arguments under the ordinary generic rules. Nesting alone supplies neither a hidden outer construction nor generic propagation.
 
-## Static Inheritance Cycles
+## Inheritance Cycles
 
-Typical rejects inheritance that would make a class's nested static surface contain itself recursively. After resolving explicit parents and implicit same-name nested parents, the compiler considers class-parent edges together with nested-owner edges. An inheritance edge is invalid when its parent is the class itself or one of its static owners, or when adding it creates any cycle in that combined graph.
+Typical rejects inheritance that would make a class contain itself recursively through nested declarations. After resolving explicit parents and implicit same-name nested parents, the compiler considers class-parent edges together with nested-owner edges. An inheritance edge is invalid when its parent is the class itself or one of its enclosing classes, or when adding it creates any cycle in that combined graph.
 
 ```typical
 Outer (

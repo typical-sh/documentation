@@ -93,7 +93,7 @@ Field-level mutability is still an open design area. Until that is specified, ob
 
 ## Design Notes
 
-Objects are for small structural values. Use a class when the value needs identity, construction rules, methods, inheritance, protected structure, or a stable public name.
+Objects are for small structural values. Use a class when the value needs identity, construction rules, methods, inheritance, nested types, or a stable public name.
 
 The main grammar choice is that object fields use declaration syntax instead of JSON colon syntax. This keeps object literals aligned with the rest of Typical:
 

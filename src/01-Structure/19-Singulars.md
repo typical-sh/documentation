@@ -51,6 +51,10 @@ example() (
 
 Each instance has its own `name`. The singular has no implicit instance from which to read that field. Access to `Animal.prefix` also works when the paired class is abstract.
 
+## Nested types
+
+Declare a class, alias or selection named `Helper` inside `Animal is singular` to expose it as `Animal.Helper`. This lookup uses the singular side even in type annotations. A constructible class at that path can also be called as `Animal.Helper()`. See [[16-Visibility]].
+
 ## Merging and placement
 
 Repeated `Animal is singular` fragments under the same parent merge with each other. Bare `Animal` fragments merge separately as a class. Adding a constructor to the class affects construction alone. A singular cannot declare a constructor or an instance ghost.

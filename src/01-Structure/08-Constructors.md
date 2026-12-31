@@ -36,7 +36,7 @@ Inheritance supplies members. It never synthesizes a constructor. Even a subclas
 
 Constructor overloading is not supported. A class may have one constructor. Default and optional parameters provide multiple call shapes. The constructor may be synchronous or async.
 
-Typical has no constructor visibility modifiers. A nested class under a class has a protected construction path; outside code may name its type but cannot construct or inherit from it without authority over the containing class's protected route.
+Typical has no constructor visibility modifiers. Any caller with an owning instance can construct a concrete instance-side nested class through that instance. A class declared in a singular can be constructed through the singular name. See [[16-Visibility]].
 
 ## Constructor Results
 

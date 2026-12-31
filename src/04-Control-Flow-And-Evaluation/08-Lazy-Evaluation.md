@@ -44,7 +44,7 @@ Report (
 
 Each instance memoizes its own field value. Reading `report.summary` for the first time evaluates `buildSummary()` for that instance. Later reads of the same field on the same instance return the memoized value.
 
-Lazy field initializers follow ordinary field access rules. A protected lazy field remains protected; a public lazy field remains public.
+Lazy field initializers follow ordinary field access rules.
 
 ## Result Type
 

@@ -63,7 +63,7 @@ This isn't a withheld permission — there's simply nothing left to call. By the
 
 Inside compile-time code, calls like `Space.append` and constructor calls that produce a code-DOM representation (Section 4) are simply things compile-time code can do — the same way runtime code can do I/O without invoking a special keyword. There's no separate, more-trusted syntactic form for "reflection code" versus ordinary compile-time code; what makes arbitrary construction and mutation safe to expose is uniform across all compile-time code, and comes from interpreter tracing (Section 5), not from gating a subset of it behind different syntax.
 
-Compile-time code follows the same structural access rules as runtime code. It may inspect declarations through the compiler API when that API represents source structure, but it does not gain special permission to read or execute through protected runtime paths. Generated source receives the authority of the logical declaration where it is emitted, just like authored source.
+Compile-time code follows the same structural access rules as runtime code. It may inspect declarations through the compiler API when that API represents source structure, but accessing an instance member still requires a receiver. Generated source receives the authority of the logical declaration where it is emitted, just like authored source.
 
 ## 3. Types as compile-time values
 

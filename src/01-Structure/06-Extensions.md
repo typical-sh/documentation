@@ -78,7 +78,7 @@ For class targets, an extension member can mutate public mutable properties on `
 
 Extensions can contain functions, getters, and setters.
 
-They cannot contain fields, constructors, ghosts, nested spaces, or nested classes.
+They cannot contain fields, constructors, ghosts, nested spaces, singulars, or nested classes.
 They cannot contain operator overloads.
 
 ## Lookup
@@ -135,23 +135,26 @@ An extension is a structural declaration. Its availability follows the program's
 
 An extension defined in the current program participates in the effective structural program. An extension provided by an imported package participates according to the package import rules. Source files do not create local extension scopes.
 
-An extension target does not grant protected access to the target's nested implementation layers. Extension bodies have the authority of their own logical declaration, not the authority of the type they extend.
+An extension can access instance members through `this`. Its body belongs to the extension’s lexical scope, so it cannot use the target’s instance-side nested type names directly in annotations.
 
 ```typical
 Panel (
 	constructor
-	In (
-		count is int = 7
+	Item (
+		constructor
+		label is string = "Inbox"
 	)
 )
 
 PanelTools is extension of Panel (
-	readCount() returns int (
-		return this.In.count
+	defaultLabel() returns string (
+		item = this.Item()
+		return item.label
 	)
 )
-// Notice: extending Panel does not grant Panel's protected authority.
 ```
+
+Here `item` has an inferred type. An annotation of `Panel.Item` would look for a declaration on the singular side of `Panel`. See [[16-Visibility]].
 
 ## Inheritance
 
@@ -168,6 +171,7 @@ Animal (
 )
 
 Dog is Animal (
+	constructor
 )
 
 AnimalExtensions is extension of Animal (

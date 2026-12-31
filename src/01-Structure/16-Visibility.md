@@ -1,98 +1,64 @@
 # Visibility
 
-Typical does not use visibility modifiers or visibility lists for ordinary source declarations. Access follows the program's structural hierarchy.
+Ordinary members are public. The receiver determines how to reach them. Use an instance for members declared in a class and the declaration name for members of a singular. Nesting a class inside another class gives it the same access rules as an instance function.
 
-Direct ordinary members of a class are public. Nested spaces and nested classes inside a class are protected structural layers. They are visible to the owning class, structurally nested class bodies when they have an explicit compatible receiver, and nominal descendants. They are not public instance paths.
-
-```typical
-Panel (
-	constructor
-	In (
-		count is var int = 0
-	)
-	count() returns int (
-		return this.In.count
-	)
-)
-
-panel = Panel()
-// > Valid.
-console.log(panel.count())
-// panel.In.count: notice.
-```
-
-`In` is only a convention for an internal layer. It is not a keyword and does not receive special treatment. Any nested space below a class has the same protected access rule.
-
-## Nested Types
-
-A protected nested class may be named in type positions, return types, generic arguments, and ordinary type comparisons. Naming the type does not grant construction or protected member access.
+## Instance members
 
 ```typical
-Panel (
+Animal (
 	constructor
-	Item (
+
+	eat() (
+		console.log("eating")
+	)
+
+	AnimalHelper (
 		constructor
-		name is string = "subject"
 	)
-	createItem() returns Panel.Item (
-		return Item()
+
+	createHelper() returns AnimalHelper (
+		return this.AnimalHelper()
 	)
 )
 
-show(item is Panel.Item) (
-	console.log(item.name)
+example() (
+	animal = Animal()
+	animal.eat()
+	first = animal.AnimalHelper()
+	second = animal.createHelper()
 )
-
-panel = Panel()
-// > Valid.
-show(panel.createItem())
-// panel.Item(): notice outside Panel.
 ```
 
-Using a protected nested class as an inheritance parent requires the same protected authority as constructing it. Code may name a returned nested type without being allowed to derive from it.
+Anyone with an `Animal` instance can call both `animal.eat()` and `animal.AnimalHelper()`. The helper needs its own constructor for the second call to succeed. Both `first` and `second` have the same inferred nominal type, shared across all `Animal` instances.
 
-## Descendants
+## Type names
 
-A descendant class may access protected layers owned by its ancestors. The access check is on the declaring body, not on whether the receiver is the current object.
+Inside `Animal`, the return annotation on `createHelper` can name `AnimalHelper` directly. Outside that scope, callers can use the inferred type of a constructed or returned value.
+
+Type annotations resolve declarations. Runtime bindings such as `animal` are unavailable there, so `animal.AnimalHelper` cannot be a type annotation. The spelling `Animal.AnimalHelper` looks exclusively on the singular side. With only the declarations above, that lookup produces a notice.
+
+Nested aliases and selection types follow the same rule. Their names are available in the enclosing class scope. A qualified type name starting with `Animal.` looks for them on the singular side.
+
+## Singular members
+
+To expose the helper by name without an instance, place it in a singular. This alternative makes the qualified name available for both annotation and construction.
 
 ```typical
-Base (
-	constructor
-	In (
-		count is int = 7
+Animal is singular (
+	AnimalHelper (
+		constructor
 	)
 )
 
-Child is Base (
-	read(other is Base) returns int (
-		return other.In.count
-	)
+example() (
+	helper = Animal.AnimalHelper()
 )
 ```
 
-An inherited parent body keeps the authority it had where it was declared. It does not gain access to child-only layers or unrelated-parent layers merely because a child merges inherited spaces.
+A parameter declared as `helper is Animal.AnimalHelper` can now accept that value. Both the annotation and the call resolve the class declared in the singular.
 
-## Structural Fragments
+## Inheritance and scope
 
-Every accepted fragment of a local class contributes to that class and has that class's access rights. Protection is not meant to hide a class from source that is allowed to become part of that class.
+An unrelated class cannot inherit from an instance-side nested class. Holding an instance or inferring a helper’s type grants no right to use that type as an external parent. A descendant of the enclosing class can still refine an inherited nested class by declaring a class of the same name. See [[05-Classes]].
 
-Imported package declarations retain package identity and cannot be reopened merely by writing a matching path in consuming code. Extensions may target imported types, but an extension target does not grant protected authority over the target.
-
-## Invalid Access
-
-Attempting to cross a protected structural layer without authority produces a notice. The protected access does not execute; the affected operation becomes a no-op under ordinary recovery.
-
-```typical
-Panel (
-	constructor
-	In (
-		count is int = 7
-	)
-)
-
-panel = Panel()
-console.log(panel.In.count)
-// Notice at In; the statement does not run.
-```
-
-Legacy visibility-list syntax is obsolete. Declarations such as public API members should be written as direct members, and internal responsibility groups should be nested spaces.
+All merged fragments of a class share its scope, regardless of file. An extension has its own scope and can use its receiver to access instance members. Imported declarations retain their package identity. A matching name in the consuming package cannot reopen them.

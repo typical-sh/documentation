@@ -22,11 +22,11 @@ Panel (
 
 A space inside a class is invalid. Use direct fields for per-instance storage. Use a same-name singular for shared members. See [[19-Singulars]].
 
-A nested class introduces a nominal type and its own instance boundary. Its type can be named publicly. Construction requires protected access to the owning class.
+A nested class introduces a nominal type and its own instance boundary. Any caller with a `Panel` instance can construct its concrete `Item` class. Outside `Panel`, use inference for the result. The type name `Panel.Item` would refer to a declaration inside `Panel is singular`. See [[16-Visibility]].
 
 ```typical
 panel = Panel("Inbox")
-// Calling panel.Item() here produces a notice.
+item = panel.Item()
 ```
 
 Extensions, custom primitives, and selection types have their own member restrictions. Their dedicated reference pages override this ordinary class-body list.
