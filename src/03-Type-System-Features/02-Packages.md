@@ -7,14 +7,15 @@ logical space is ignored and produces a notice.
 ```typical
 package {
 	path = "../src-rust"
-	language = "rust"
+	language = rust
 	start = main()
 }
 ```
 
 The package body follows ordinary object-literal rules. The compiler applies an
-internal package shape to recognize package properties. Supported language
-strings are `"javascript"`, `"typescript"`, and `"rust"`.
+internal package shape to recognize package properties. `language` accepts a
+compiler-known target spelling. The supported spellings are `typescript` and
+`rust`. These spellings are language values, not strings or general keywords.
 
 ## Optional Configuration
 
@@ -22,16 +23,17 @@ strings are `"javascript"`, `"typescript"`, and `"rust"`.
 
 ```typical
 package {
-	language = "typescript"
+	language = typescript
 }
 ```
 
 If `path` is omitted, the compiler chooses an output directory. If `language` is
-omitted, it defaults to `"javascript"`. `language = "javascript"` is
-equivalent to omitting it. If `start` is omitted, the package is a library.
+omitted, it defaults to `typescript`. If `start` is omitted, the package is a
+library.
 
-`path` and `language` are literal strings. `start` is an expression. A
-parenthesized scope expression may contain multiple startup operations.
+`path` is a literal string. `language` is a compiler-known target spelling, so
+it is written without quotes. `start` is an expression. A parenthesized scope
+expression may contain multiple startup operations.
 
 ## Scope and Target Selection
 

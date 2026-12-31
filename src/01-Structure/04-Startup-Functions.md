@@ -6,7 +6,7 @@ optional; a package without `start` is a library.
 ```typical
 package {
 	path = "./src"
-	language = "rust"
+	language = rust
 	start = main()
 }
 ```
