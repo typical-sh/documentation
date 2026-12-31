@@ -3,7 +3,7 @@ Extensions group functions that can be called as members on an existing type.
 They are useful when behavior belongs with a type at the call site, but the original type should not be structurally reopened or cannot be reopened because it comes from an imported package.
 
 ```typical
-🔌 StringMethods is extension of string (
+StringMethods is extension of string (
 	reverseTrim() returns string (
 	)
 	
@@ -19,13 +19,13 @@ An extension is a distinct structural declaration that groups extension members 
 An extension can target primitives, reference classes, and custom primitives.
 
 ```typical
-🔌 StringMethods is extension of string (
+StringMethods is extension of string (
 )
 
-🔌 UserMethods is extension of User (
+UserMethods is extension of User (
 )
 
-🔌 PointMethods is extension of Point
+PointMethods is extension of Point
 ```
 
 Extensions may target local types, imported package types, primitives, and other target families accepted by the type system. They do not structurally merge into the target. They attach callable behavior while leaving the target's owned declaration unchanged.
@@ -37,7 +37,7 @@ Typical does not have a capitalized `String` object type. `string` is the string
 An extension can target multiple types with a space-separated target list. Commas separate declarations and cannot separate targets within an extension declaration.
 
 ```typical
-🔌 ReadableTools is extension of string File Buffer (
+ReadableTools is extension of string File Buffer (
 	
 	readText() returns string (
 	)
@@ -49,7 +49,7 @@ This is repeated application of the same extension body to each target. It is no
 When an extension applies to multiple targets, `this` has the union of the possible target types.
 
 ```typical
-🔌 DebugTools is extension of string User (
+DebugTools is extension of string User (
 	
 	debugLabel() returns string (
 		return this.toString()
@@ -62,7 +62,7 @@ When an extension applies to multiple targets, `this` has the union of the possi
 Inside an extension member, `this` refers to the value being extended.
 
 ```typical
-🔌 StringMethods is extension of string (
+StringMethods is extension of string (
 	
 	wrapped() returns string (
 		return "[" + this + "]"
@@ -94,7 +94,7 @@ User (
 	)
 )
 
-🔌 UserDisplayExtensions is extension of User (
+UserDisplayExtensions is extension of User (
 	displayName() returns string (
 		return "extension"
 	)
@@ -106,13 +106,13 @@ In this example, `user.displayName()` calls the real `User` function. Extensions
 If more than one applicable extension provides the same member, ordinary member lookup keeps real members first. Extension conflict and shadowing rules are under review; the compiler must not silently choose by file order.
 
 ```typical
-🔌 FirstUserExtensions is extension of User (
+FirstUserExtensions is extension of User (
 	label() returns string (
 		return "first"
 	)
 )
 
-🔌 SecondUserExtensions is extension of User (
+SecondUserExtensions is extension of User (
 	label() returns string (
 		return "second"
 	)
@@ -170,7 +170,7 @@ Animal (
 Dog is Animal (
 )
 
-🔌 AnimalExtensions is extension of Animal (
+AnimalExtensions is extension of Animal (
 	sleep() (
 	)
 )
@@ -198,7 +198,7 @@ Dog is Animal (
 	)
 )
 
-🔌 DogExtensions is extension of Dog (
+DogExtensions is extension of Dog (
 	makeAnimalSound() (
 		(this is Animal).makeSound()
 	)
