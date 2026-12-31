@@ -1,39 +1,38 @@
 # Packages
 
-`package` selects and configures one output package for a space. A space may
+`package` selects and configures one output package for a space. The package
+target follows `package` as a compiler-known spelling. A space may
 contain at most one package definition. A later package definition in the same
 logical space is ignored and produces a notice.
 
 ```typical
-package {
+package rust {
 	path = "../src-rust"
-	language = rust
 	start = main()
 }
 ```
 
-The package body follows ordinary object-literal rules. The compiler applies an
-internal package shape to recognize package properties. `language` accepts a
-compiler-known target spelling. The supported spellings are `typescript` and
-`rust`. These spellings are language values, not strings or general keywords.
+The package body has package-specific object-literal rules. The supported
+compiler-known target spellings are `typescript` and `rust`. These spellings
+are written in the package header. They are not strings or general keywords.
 
 ## Optional Configuration
 
-`path`, `language`, and `start` are optional.
+The target, `path`, and `start` are optional.
 
 ```typical
-package {
-	language = typescript
+package typescript {
+	path = "../src-typescript"
 }
 ```
 
-If `path` is omitted, the compiler chooses an output directory. If `language` is
-omitted, it defaults to `typescript`. If `start` is omitted, the package is a
-library.
+If the target is omitted, the compiler uses `typescript`. If `path` is omitted,
+the compiler chooses an output directory. If `start` is omitted, the package is
+a library.
 
-`path` is a literal string. `language` is a compiler-known target spelling, so
-it is written without quotes. `start` is an expression. A parenthesized scope
-expression may contain multiple startup operations.
+`path` is a literal string. The target is a compiler-known spelling, so it is
+written in the package header without quotes. `start` is an expression. A
+parenthesized scope expression may contain multiple startup operations.
 
 ## Scope and Target Selection
 

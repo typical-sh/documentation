@@ -4,9 +4,8 @@ Application startup is the `start` property of a `package` object. It is
 optional; a package without `start` is a library.
 
 ```typical
-package {
+package rust {
 	path = "./src"
-	language = rust
 	start = main()
 }
 ```
