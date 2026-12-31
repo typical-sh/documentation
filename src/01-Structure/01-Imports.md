@@ -1,6 +1,6 @@
 # Imports
 
-Imports make built-in modules and wrapper packages available inside a space or class.
+Imports make built-in modules and wrapper packages available inside a space, class or singular.
 
 Typical intentionally has a small import syntax. Ordinary package imports use canonical names rather than strings or paths. Named, default, namespace, type-only, and dynamic TypeScript imports are not supported.
 
@@ -52,12 +52,12 @@ A `declare import` establishes inherited package policy without introducing a mo
 declare import Sqlx features postgres mysql sqlite version 1.2.3
 ```
 
-The declaration applies in its containing space or class and in nested spaces and classes. A matching import inherits any version or features it does not state itself:
+The declaration applies in its containing space, class or singular and in nested spaces, classes and singulars. A matching import inherits any version or features it does not state itself:
 
 ```typical
 declare import Sqlx features postgres version 1.2.3
 
-DataAccess (
+DataAccess is space (
 	import Sqlx
 )
 ```
@@ -82,7 +82,7 @@ import Postgres version 1.2.3
 
 The interval before that rewrite is intentionally nondeterministic. Canonical persisted code normally contains the resolved version, and editor-managed lock state records the complete transitive dependency graph.
 
-Different spaces and classes may explicitly import different versions of the same package. Each version produces a distinct module value and distinct Rust types. Those types are not interchangeable merely because their names match. One space or class cannot import two versions of the same package.
+Different spaces, classes and singulars may explicitly import different versions of the same package. Each version produces a distinct module value and distinct Rust types. Those types are not interchangeable merely because their names match. One space, class or singular cannot import two versions of the same package.
 
 ## Cargo Features
 
@@ -118,15 +118,15 @@ Quoted package names are an escape hatch, not the ordinary package syntax. They 
 
 ## Placement And Scope
 
-Imports and `declare import` forms must precede every other semantic member of their containing space or class. Comments and anchors may precede or appear between them.
+Imports and `declare import` forms must precede every other semantic member of their containing space, class or singular. Comments and anchors may precede or appear between them.
 
-The implicit project-root space and every explicit space and class follow the same rule. Functions, package start expressions, control-flow blocks, and other runtime constructs cannot contain imports.
+The implicit project-root space and every explicit space, class and singular follow the same rule. Functions, package start expressions, control-flow blocks, and other runtime constructs cannot contain imports.
 
-An import in the implicit root space is visible project-wide. An import in an explicit space or class belongs to that logical merged declaration and is visible to all of its structural contributions and descendants. Source files do not create lexical scopes and are not included through import syntax. Aliases and inherited imports follow the structural containment hierarchy.
+An import in the implicit root space is visible project-wide. An import in an explicit space, class or singular belongs to that logical merged declaration and is visible to all of its structural contributions and descendants. Source files do not create lexical scopes and are not included through import syntax. Aliases and inherited imports follow the structural containment hierarchy.
 
 A nested declaration may shadow an inherited import binding. A conflict in the same lexical scope still produces a notice. Imports remain lexical bindings rather than members, so an imported name cannot be reached through an external instance or space path and is not re-exported.
 
-Within one space or class, the first import of a package creates its module binding. A later import of that package produces a notice and creates neither another alias nor another startup entry, even when it requests a different version.
+Within one space, class or singular, the first import of a package creates its module binding. A later import of that package produces a notice and creates neither another alias nor another startup entry, even when it requests a different version.
 
 ## Module Values
 
@@ -144,7 +144,7 @@ Module values are frozen. Code cannot add, replace, or remove their members. Wra
 
 Generated wrappers expose Rust APIs through wrapper generation rather than source access declarations. Exposure is best-effort, and the exact static and runtime surface may evolve as wrapper generation improves. The generated wrapper and its documentation define what a particular package version exposes, including what appears through runtime inspection.
 
-An imported module binding cannot be exported or re-exported. Only items explicitly defined within a space or class may be exported from it.
+An imported module binding cannot be exported or re-exported. Only items explicitly defined within a space, class or singular may be exported from it.
 
 ## Package Start
 

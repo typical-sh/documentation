@@ -195,7 +195,7 @@ Composition preserves source order. Duplicate case names always produce notices,
 
 Extensions can add methods to a `one case of` type.
 
-The selection body does not support function declarations, properties, fields, constructors, nested spaces, or ghosts. Parentheses on a case declare its payload parameters.
+The selection body does not support function declarations, properties, fields, constructors, nested spaces, singulars, or ghosts. Parentheses on a case declare its payload parameters.
 
 ## Lowering
 

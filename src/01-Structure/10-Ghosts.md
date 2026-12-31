@@ -28,7 +28,7 @@ Custom primitives cannot define ghosts because custom primitives are immutable v
 
 Extensions cannot define ghosts because extensions do not create values.
 
-Spaces cannot define ghosts. Program-owned fields follow the backend's normal static lifetime behavior. Fields grouped in an instance-owned space are destroyed as fields of the owning class.
+Spaces and singulars cannot define ghosts. Their fields follow the backend’s normal static lifetime rules.
 
 A class may define at most one local ghost.
 
@@ -73,7 +73,7 @@ Ghost execution is deterministic for ordinary owned values and follows the same 
 
 When a value is destroyed, the most-derived local ghost body runs before stored fields are destroyed.
 
-After the ghost body finishes, stored fields are destroyed automatically in the reverse of their initialization order. Instance-owned spaces add no destruction stage: their fields occupy their source-order positions in the owning class's field sequence.
+After the ghost body finishes, stored fields are destroyed automatically in the reverse of their initialization order.
 
 ```typical
 Pair (
@@ -121,7 +121,8 @@ Pet (
 	)
 )
 
-Bunny is Animal, Pet (
+Bunny is Animal Pet (
+	constructor
 	👻 ghost (
 		log("bunny")
 	)
@@ -175,7 +176,7 @@ Destructor work must be synchronous. If cleanup requires async behavior, the cla
 The compiler generates a notice when:
 
 - A class declares more than one local ghost.
-- A ghost is declared in a space, custom primitive, or extension.
+- A ghost is declared in a space, singular, custom primitive, or extension.
 - A ghost declares parameters, a return type, generic parameters, or overload variants.
 - A ghost is called directly.
 - A ghost attempts to move a stored field out of `this`.

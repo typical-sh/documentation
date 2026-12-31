@@ -1,6 +1,6 @@
 # Constructors
 
-Constructors make a declaration a class and define how construction calls produce instances.
+A constructor defines how a class produces instances. A class becomes constructible when its merged declaration includes a constructor.
 
 ```typical
 User (
@@ -20,23 +20,23 @@ Marker (
 )
 ```
 
-Both spellings make the declaration a class. Constructors may appear in reference classes and custom primitives. Extensions cannot define constructors.
+Both spellings enable construction. Constructors may appear in reference classes and custom primitives. Spaces, singulars and extensions cannot define constructors.
 
 ## Construction
 
-Calling a class constructs a value. Typical has no `new` keyword.
+Calling a constructible class produces a value. Typical has no `new` keyword.
 
 ```typical
 user = User("Ada")
 ```
 
-A space cannot be called. Ordinary bare declarations do not receive implicit constructors.
+Calling an abstract class, a space or a standalone singular produces a notice.
 
-An inheritance clause also makes a declaration a class. When no constructor is written, an inherited class receives a synthesized constructor.
+Inheritance supplies members. It never synthesizes a constructor. Even a subclass of a constructible parent is abstract until it declares its own constructor. See [[05-Classes]].
 
 Constructor overloading is not supported. A class may have one constructor. Default and optional parameters provide multiple call shapes. The constructor may be synchronous or async.
 
-Typical does not have abstract classes or constructor visibility modifiers. Inheritance parents are classes, so shared inherited structure belongs to a constructible class. A non-constructible space can group declarations but cannot serve as an inheritance parent. A nested class under a class has a protected construction path; outside code may name its type but cannot construct or inherit from it without authority over the containing class's protected route.
+Typical has no constructor visibility modifiers. A nested class under a class has a protected construction path; outside code may name its type but cannot construct or inherit from it without authority over the containing class's protected route.
 
 ## Constructor Results
 
@@ -76,19 +76,17 @@ The field declaration supplies the field's type through an annotation or inferen
 
 If a stored field is not definitely assigned by the end of construction, the compiler produces a notice and supplies a recovery value.
 
-The observable `this` instance is materialized on first touch. The first touch may be explicit `this`, `super(...)`, explicit `return this`, or constructor fallthrough. At that point, Typical allocates and establishes the zero value of all storage, then initializes parent class parts before child class parts. Within each class body, explicit field initializers run in lexical source order, descending through instance-owned spaces where those spaces appear. Nested classes are not initialized as part of the outer instance.
+The observable `this` instance is materialized on first touch. The first touch may be explicit `this`, `super(...)`, explicit `return this`, or constructor fallthrough. At that point, Typical allocates and establishes the zero value of all storage, then initializes parent class parts before child class parts. Within each class body, explicit field initializers run in lexical source order. Nested classes are not initialized as part of the outer instance.
 
 Typical establishes storage from each field type's zero value when that zero can be synthesized. Source order is observable when one initializer reads a field whose explicit initializer has not run yet:
 
 ```typical
 Panel (
-	In (
-		seen is int = value
-	)
+	seen is int = this.value
 	value is int = 7
 	constructor() (
 		// > 0
-		console.log(this.In.seen)
+		console.log(this.seen)
 	)
 )
 ```
@@ -187,6 +185,8 @@ Field parameters participate in ordinary construction. They satisfy definite ass
 
 ## Super Calls
 
+An abstract parent contributes its fields and initializers in the ordinary parent order. It has no constructor to call.
+
 When a class initializes its own instance and inherits from a parent with a constructor, its constructor must call `super(...)`.
 
 ```typical
@@ -211,7 +211,7 @@ If a constructor returns another compatible instance before `this` materializes,
 
 Inside `super(...)`, a parent constructor must initialize the child's parent part. A parent constructor path that tries to replace the child instance by returning a different object through `super(...)` produces a notice and construction recovery; Typical does not copy cached objects or resources into the child.
 
-With multiple inheritance, the constructor calls one parent constructor per parent. Parent order determines the default call order. Incompatible inherited initialization produces a notice.
+With multiple inheritance, the constructor calls each parent constructor that exists. Parent order determines the default call order. Incompatible inherited initialization produces a notice.
 
 Returning from `super(...)` means the parent's fields and constructor body are complete. Construction succeeds once all required parent constructor bodies and the most-derived constructor body complete successfully.
 
@@ -237,7 +237,7 @@ For TypeScript output, async construction lowers to a static async `new()` metho
 
 ## Initialization Outside Instances
 
-The root startup can call setup functions defined in spaces. A class constructor initializes its instance and the members grouped in its nested spaces.
+The package start expression can call setup functions in spaces and singulars. Their program-lifetime fields are independent of class instance initialization.
 
 ```typical
 Registry (

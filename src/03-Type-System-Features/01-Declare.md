@@ -5,7 +5,7 @@ Declare statements take the form
 declare invariant
 ```
 
-They can be applied to spaces, classes, one-of's / one-value-of's / many-of's, and within functions.
+They can be applied to spaces, classes, singulars, one-of's / one-value-of's / many-of's, and within functions.
 
 ## Scope Legend
 
@@ -74,7 +74,7 @@ The declaration does not change the inferred `string or null` result or the runt
 
 ## Import Policy
 
-`declare import` establishes package policy in a space or class without introducing a module binding:
+`declare import` establishes package policy in a space, class or singular without introducing a module binding:
 
 ```typical
 declare import Sqlx features postgres mysql sqlite version 1.2.3
@@ -82,6 +82,6 @@ declare import Sqlx features postgres mysql sqlite version 1.2.3
 
 Both clauses are optional. When both appear, `features` comes before `version`.
 
-The declaration is visible in its containing space or class and in nested spaces and classes. A matching import inherits omitted features and versions from the nearest visible declaration. Options written directly on an import take precedence.
+The declaration is visible in its containing space, class or singular and in nested spaces, classes and singulars. A matching import inherits omitted features and versions from the nearest visible declaration. Options written directly on an import take precedence.
 
 Cargo features requested for the same package version are unioned across the complete dependency graph, even when their declarations appear in different lexical spaces or classes. A `declare import` does not create a local module binding.

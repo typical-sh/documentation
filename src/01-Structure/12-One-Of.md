@@ -96,7 +96,7 @@ Bad is one of (
 ## Named Constant Assignments
 
 ```typical
-Settings (
+Settings is space (
 	small = 16
 	large = 32
 

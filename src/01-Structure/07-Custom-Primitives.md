@@ -173,7 +173,7 @@ An empty custom-primitive body may be omitted. When a body is present, it keeps 
 
 ## Members
 
-Custom primitives may define functions and getters. Scalar-backed custom primitives may also define operator overloads. They may also use nested spaces to group otherwise permitted members. A group does not relax the custom primitive's representation rules: scalar-backed custom primitive chains cannot add fields at any depth, while fresh primitive shapes treat grouped fields as part of the same primitive storage. Directly accessible program-owned members belong in a same-name space.
+Custom primitives may define functions and getters. Scalar-backed custom primitives may also define operator overloads. They may also use nested spaces to group otherwise permitted members. A group does not relax the custom primitive's representation rules: scalar-backed custom primitive chains cannot add fields at any depth, while fresh primitive shapes treat grouped fields as part of the same primitive storage. Directly accessible program-owned members belong in a same-name singular.
 
 ```typical
 Counter is u64 (

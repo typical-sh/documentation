@@ -5,7 +5,7 @@
 Space-local bindings are addressable through their space, without an additional declaration or export syntax. Function-locals and block-locals remain local to their lexical scope. Qualification and visibility are orthogonal.
 
 ```typical
-Settings (
+Settings is space (
 	small = 16
 
 	Width is one of (
@@ -104,19 +104,18 @@ Constructor parameters are ordinary local bindings inside the constructor body. 
 Baz (
 	constructor(a is int, b is int) (
 		this.a = a
-		this.In.b = b
+		this.b = b
 	)
 	
 	a is int
-	In (
-		b is int
-	)
+	b is int
 )
 
 baz = Baz(1, 2)
 // > Logs 1.
 console.log(baz.a)
-// baz.In.b: notice.
+// > Logs 2.
+console.log(baz.b)
 ```
 
 ## Local declarations and writes

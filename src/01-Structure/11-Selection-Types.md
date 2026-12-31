@@ -31,7 +31,7 @@ Selection declarations may be generic under [[03-Generics]].
 A standalone runtime-style name declares a named entry. It never captures a same-named local. `name = value` supplies an explicit named value. A literal, qualified value reference, or type reference contributes an unnamed alternative. Named and unnamed entries cannot be mixed in a resulting selection; doing so produces a notice. Type and literal alternatives may be mixed.
 
 ```typical
-Settings (
+Settings is space (
 	small = 16
 
 	Named is one of (
@@ -166,6 +166,6 @@ For zero synthesis, a nonempty `one of` uses the first surviving expanded entry,
 
 The declaration access surface need not exist at runtime. Selected values retain the scalar, aggregate, or sum representation they need; cases retain tags and payloads. Numeric values that must survive composition, serialization, or foreign interfaces must be explicit.
 
-`one of` and `many of` cannot contain author-defined functions. No selection supports fields, properties, ordinary constructors, nested spaces, or ghosts. Case constructors are part of case syntax, not ordinary constructors. Built-in flag operations remain available.
+`one of` and `many of` cannot contain author-defined functions. No selection supports fields, properties, ordinary constructors, nested spaces, singulars, or ghosts. Case constructors are part of case syntax, not ordinary constructors. Built-in flag operations remain available.
 
 The former `one value of` spelling is retired. Canonical source uses `one of` without legacy metadata. When updating old source, qualify captured space-local values rather than merely deleting the word value.

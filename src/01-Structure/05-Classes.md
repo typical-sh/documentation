@@ -1,6 +1,46 @@
 # Classes and Inheritance
 
-A declaration with a constructor or inheritance clause is a **class**. A class defines a nominal type, creates values, and provides a qualified scope for instance members.
+A bare declaration such as `Animal (...)` defines a **class**. It introduces a nominal type and a set of instance members. A class is abstract until one of its merged fragments declares a constructor.
+
+## Abstract classes
+
+An abstract class can mark a type, supply behavior, or do both. Inheritance alone never supplies a constructor.
+
+```typical
+Animal (
+	eat() (
+		console.log("eating")
+	)
+)
+
+Dog is Animal ()
+GoldenRetriever is Dog ()
+```
+
+All three classes are abstract. `Dog` and `GoldenRetriever` inherit `eat`. Each name can be used as a type or parent. Calling any of them produces a notice.
+
+## Merging class fragments
+
+Fragments with the same logical parent and class name merge across files. A second fragment can make `GoldenRetriever` constructible.
+
+```typical
+GoldenRetriever (
+	constructor
+)
+
+example() (
+	pet is Animal = GoldenRetriever()
+	pet.eat()
+)
+```
+
+`Animal` and `Dog` remain abstract. A short `constructor` declares an empty constructor. Repeated short markers coalesce. A class can have at most one implemented constructor and one signature. See [[08-Constructors]].
+
+Merging recursively unions distinct nested members. Duplicate fields, functions, property implementations, implemented constructors, or ghosts produce notices. Conflicting parent lists produce a notice. Later fragments are internally reordered to match the first accepted parent order rather than creating a new order.
+
+A same-name [singular](19-Singulars.md) supplies static members. In an instance function, use `this.name` for the instance field and `Animal.prefix` for a field on the singular. A [space](02-Spaces.md) cannot appear inside a class.
+
+## Constructing instances
 
 ```typical
 User (
@@ -26,7 +66,7 @@ Classes are reference types by default. Primitive classes define value types and
 
 ## Fields
 
-Stored fields are class or space members that begin with a runtime member name. A stored field declaration requires a type annotation, an initializer on the declaration, or both.
+Stored fields are members of classes, singulars or spaces that begin with a runtime member name. A stored field declaration requires a type annotation, an initializer on the declaration, or both.
 
 ```typical
 Session (
@@ -66,7 +106,7 @@ Counter (
 
 ## Inheritance
 
-Inheritance uses `is` and makes the declaration a class even when it has no explicit constructor.
+Inheritance uses `is`. A child can inherit from an abstract or constructible class.
 
 ```typical
 Animal (
@@ -78,6 +118,7 @@ Animal (
 )
 
 Bunny is Animal (
+	constructor
 )
 ```
 
@@ -88,10 +129,12 @@ Inherited members behave like structural embedding: members from the parent clas
 There is no virtual or dynamic dispatch. A value accessed through `Animal` uses the `Animal` member. A value accessed through `Bunny` uses the `Bunny` member.
 
 ```typical
-animal is Animal = Bunny()
+example() (
+	animal is Animal = Bunny()
 
-animal.eat()
-(animal is Bunny).eat()
+	animal.eat()
+	(animal is Bunny).eat()
+)
 ```
 
 The expression `(animal is Bunny)` is an implicit short-circuiting cast. If the value is not a `Bunny`, that path does not continue.
@@ -123,80 +166,33 @@ Override signatures may widen or narrow parameter and return types because overr
 
 ## Multiple Inheritance
 
-A class may inherit from multiple classes.
+A class can combine behavior from several abstract parents. Each parent can also be reused independently.
 
 ```typical
-Bunny is Animal, Pet (
+Named (
+	name is string = "Juniper"
+)
+
+Hungry (
+	eat() (
+		console.log("eating")
+	)
+)
+
+Bunny is Named Hungry (
+	constructor
+)
+
+example() (
+	bunny = Bunny()
+	console.log(bunny.name)
+	bunny.eat()
 )
 ```
 
 Parent order matters. Later inherited members are assigned into the child after earlier inherited members. Duplicate inherited names are permitted because each inherited member retains its nominal origin and may be reached through the corresponding parent view.
 
-Spaces inherited as members merge recursively by name. The merge preserves every inherited member's nominal origin, storage, and lexical bindings. An inherited function continues to resolve unqualified names in the environment where it was declared; grouping does not introduce virtual rebinding. At a colliding non-space leaf, ordinary nominal-view dispatch and later-parent precedence apply.
-
-```typical
-Base (
-	constructor
-	In (
-		a is int = 1
-		label() returns string (
-			return "base"
-		)
-	)
-)
-
-Child is Base (
-	In (
-		b is int = 2
-		label() returns string (
-			return super.In.label() + " child"
-		)
-	)
-)
-
-child = Child()
-// > 1
-console.log(child.In.a)
-// > 2
-console.log(child.In.b)
-// > "base child"
-console.log(child.In.label())
-```
-
-Inside an instance-owned space, `super` still denotes the owning class's inherited view. The complete group path is required; it does not gain a group-relative meaning.
-
-Inheritance parents are classes. A non-constructible space cannot be used as a parent merely to share its declarations.
-
-Protected nested layers follow the declaring class, not the final merged child view. A child body may access protected layers owned by any of its ancestors through any compatible receiver. An inherited parent body keeps the authority and bindings it had where it was declared; it does not gain access to child-only layers or unrelated-parent layers merely because a child merges those groups.
-
-```typical
-Left (
-	constructor
-	In (
-		left is int = 1
-	)
-	readLeft(other is Left) returns int (
-		return other.In.left
-	)
-)
-
-Right (
-	constructor
-	In (
-		right is int = 2
-	)
-)
-
-Combined is Left, Right (
-	readBoth(other is Combined) returns int (
-		return other.In.left + other.In.right
-	)
-)
-```
-
-`Combined.readBoth` can see both inherited protected layers. `Left.readLeft` keeps its original `Left` authority and does not acquire a binding for `In.right`.
-
-Typical does not have abstract classes, abstract constructors, or abstract members. A declaration without a constructor remains a space. Bodyless functions and members are ordinary incomplete declarations with fallback behavior, not descendant implementation requirements.
+An inherited function keeps its original lexical bindings. Each parent contributes its members even when it has no constructor. Bodyless functions retain their ordinary fallback behavior. An abstract class imposes no additional implementation requirement on a child.
 
 ## Constructor Parameter Spread
 
@@ -216,9 +212,38 @@ Bunny is Animal (
 
 `...super` can appear anywhere in the runtime parameter list. Parents contribute their parameters in inheritance order, and same-name parameters share one argument that must fit every receiving parent. If parents disagree on whether a parameter is optional, explicitly declaring it required resolves the disagreement. The effective signature puts required parameters first, optional parameters next, and at most one rest parameter last.
 
+## Nested Classes
+
+A nested class has its own nominal type and instance boundary. Declaring it creates no instance. It has no implicit reference to an enclosing instance. Pass an explicit reference when it needs one.
+
+Nested fragments follow the same merge rules as top-level classes.
+
+```typical
+Panel (
+	constructor
+	Item (
+		label is string = "Inbox"
+	)
+)
+
+Panel (
+	Item (
+		constructor
+	)
+	createItem() returns Panel.Item (
+		return this.Item()
+	)
+)
+
+panel = Panel()
+item = panel.createItem()
+```
+
+The second `Item` fragment supplies the constructor for the first. Every `Panel` instance exposes the same `Panel.Item` type. Construction requires an owning instance and protected access. See [[16-Visibility]].
+
 ## Nested Class Refinement
 
-An inherited nested class keeps its declaration identity. A local same-name nested class refines it through inheritance rather than replacing it with an unrelated type. The local declaration must first be a class under the ordinary classification rule: a constructorless declaration with no inheritance clause remains a paired space instead.
+An inherited nested class keeps its declaration identity. A local same-name nested class refines it through inheritance, even when the local fragment omits a constructor.
 
 When several outer parents contribute a same-name nested class, the local refinement inherits all of them in outer-parent order. Explicitly named parents follow those implicit parents in written order. Repeating the same parent explicitly does not add it twice. Ordinary later-parent precedence then applies.
 
@@ -246,20 +271,26 @@ Extra (
 	)
 )
 
-Combined is Left, Right (
+Combined is Left Right (
+	constructor
 	Item is Extra (
 		constructor
 	)
+	createItem() returns Combined.Item (
+		return this.Item()
+	)
 )
 
-combined = Combined()
-item = combined.Item()
-// > 1
-console.log(item.left)
-// > 2
-console.log(item.right)
-// > "extra"
-console.log(item.label())
+example() (
+	combined = Combined()
+	item = combined.createItem()
+	// > 1
+	console.log(item.left)
+	// > 2
+	console.log(item.right)
+	// > "extra"
+	console.log(item.label())
+)
 ```
 
 Declaration-qualified nested class paths such as `Left.Item` are valid in type positions. They name a type and do not construct it. Runtime construction still requires an instance of the class that owns the nested declaration.
@@ -274,13 +305,9 @@ Panel (
 		name is string = "subject"
 	)
 	createItem() returns Panel.Item (
-		return Item()
+		return this.Item()
 	)
 )
-
-Replica is Panel.Item (
-)
-// Notice: root has no authority to inherit from Panel.Item.
 
 CustomPanel is Panel (
 	Item (
@@ -288,6 +315,8 @@ CustomPanel is Panel (
 	)
 )
 ```
+
+At the root, `Replica is Panel.Item (...)` would produce a notice because the root lacks protected access to `Panel.Item`.
 
 A nested class does not implicitly receive an enclosing class's generic constructor arguments. It declares and receives its own generic arguments under the ordinary generic rules. Nesting alone supplies neither a hidden outer construction nor generic propagation.
 
@@ -309,6 +338,6 @@ The same check catches indirect cycles across several classes and nested declara
 
 ## Invalid Instance Operations
 
-A ghost in a space is ignored and produces a notice. A `super` use outside class inheritance is also ignored and produces a notice.
+A ghost in a space or singular is ignored and produces a notice. A `super` use outside class inheritance is also ignored and produces a notice.
 
-Types may offer to insert an empty constructor when an edit requires a class.
+Types may offer to insert an empty constructor when an edit requires a constructible class.

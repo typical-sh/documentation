@@ -1,6 +1,6 @@
 # Class-Level Constructs
 
-An ordinary class body may contain fields, functions, properties, a constructor, a ghost, imports, nested spaces, and nested classes. Imports precede all other semantic members. A class has at most one constructor and one local ghost.
+An ordinary class body may contain fields, functions, properties, a constructor, a ghost, imports, nested classes and singulars. Imports precede all other semantic members. A class has at most one constructor and one local ghost.
 
 ```typical
 Panel (
@@ -12,9 +12,7 @@ Panel (
 
 	title is string
 
-	In (
-		count is var int = 0
-	)
+	count is var int = 0
 
 	Item (
 		constructor
@@ -22,13 +20,13 @@ Panel (
 )
 ```
 
-The `startup` function is invalid in classes and their instance-owned spaces. A nested space does not create an object or receiver; its fields and functions remain members of the surrounding instance under their qualified paths.
+A space inside a class is invalid. Use direct fields for per-instance storage. Use a same-name singular for shared members. See [[19-Singulars]].
 
-A nested space is a protected structural layer of the class. A nested class creates a protected nominal type and a new instance boundary. Its declaration-qualified path is valid in type positions. Calling it requires authority over its owning class:
+A nested class introduces a nominal type and its own instance boundary. Its type can be named publicly. Construction requires protected access to the owning class.
 
 ```typical
 panel = Panel("Inbox")
-item is Panel.Item = panel.Item()
+// Calling panel.Item() here produces a notice.
 ```
 
 Extensions, custom primitives, and selection types have their own member restrictions. Their dedicated reference pages override this ordinary class-body list.

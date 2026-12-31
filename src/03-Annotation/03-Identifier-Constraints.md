@@ -47,6 +47,7 @@ Uppercase-leading names are used for structural declarations and structural bind
 This includes:
 
 - spaces
+- singulars
 - classes
 - extensions
 - custom primitives
@@ -56,7 +57,7 @@ This includes:
 - import names and import aliases
 
 ```typical
-App (
+App is space (
 	User (
 		name is string
 	)
@@ -120,8 +121,8 @@ user.displayName()
 Named declarations cannot use dotted names in their declaration header. Write the nesting explicitly instead.
 
 ```typical
-App (
-	Backend (
+App is space (
+	Backend is space (
 		User (
 		)
 	)

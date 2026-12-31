@@ -68,7 +68,7 @@ Box (
 )
 ```
 
-A generic class must have an explicit constructor signature. Its body may be omitted under the ordinary constructor rules. A synthesized constructor may propagate an already-bound parent specialization, but it cannot introduce generic parameters.
+A generic class must have an explicit constructor signature. Its body may be omitted under the ordinary constructor rules. Inheriting a parent specialization does not declare a constructor.
 
 In a type position, generic application specializes the class type.
 

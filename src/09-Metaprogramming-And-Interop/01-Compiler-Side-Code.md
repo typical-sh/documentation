@@ -81,7 +81,7 @@ RuntimeObject (
 	value is string
 )
 
-App (
+App is space (
 )
 
 // Compile-time construction is illustrated here; it is not a package entry point.

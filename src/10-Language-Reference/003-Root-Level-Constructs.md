@@ -1,8 +1,8 @@
 # Root-Level Constructs
 
-The project root is the language's only unnamed space. It accepts imports, `declare` forms, functions, values, types, a package, child spaces, and child classes.
+The project root is the language's only unnamed space. It accepts imports, `declare` forms, functions, values, types, a package, spaces, classes and singulars.
 
-Values declared directly in the project root are immutable. A root declaration written with `is var` receives a notice and is treated as immutable across all source files. Named spaces and classes can own mutable fields. Functions can declare mutable locals. Use `globalThis.name` to access a root member explicitly.
+Values declared directly in the project root are immutable. A root declaration written with `is var` receives a notice and is treated as immutable across all source files. Named spaces, classes and singulars can own mutable fields. Functions can declare mutable locals. Use `globalThis.name` to access a root member explicitly.
 
 The root may contain one package definition. A package may omit `start` when it describes a library.
 

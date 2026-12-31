@@ -42,7 +42,7 @@ Swift and TypeScript initially; TypeScript doubles as the analysis core. Rust an
 
 ## How To Read These Docs
 
-Start with Imports, Spaces and Classes, and Functions. Read Language Examples to see Typical cold.
+Start with Imports, Spaces, Classes and Inheritance, Singulars, and Functions. Read Language Examples to see Typical cold.
 
 Terms used throughout: `notice` (a report, not a failure), `unknowable` (compiler recovery state), `bomb` (an error that halts), glyphs (editor rendering of serialized source).
 

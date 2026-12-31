@@ -11,7 +11,7 @@ An anchor is not a proof, contract, invariant, test, or formal postcondition. De
 An anchor begins with a single `/` as the first non-whitespace character on a code line. The marker can be followed immediately by prose or by a space. A bare `/` is an empty anchor.
 
 ```typical
-PaymentRecovery (
+PaymentRecovery is space (
 	/ Keeps declined payments understandable to the customer.
 
 	retryPayment() (
@@ -175,6 +175,7 @@ The implicit root space owns anchors written at the top level. Source files do n
 The following constructs may own anchors:
 
 - Spaces, including the implicit root space
+- Singulars
 - Functions
 - Classes
 - Fields, when written in expanded form

@@ -190,14 +190,14 @@ User (
 	constructor
 	
 	displayName() returns string (
-		return firstName + " " + lastName
+		return this.firstName + " " + this.lastName
 	)
 )
 ```
 
 A function written inside a class is still a function. Typical does not require a separate method concept for the ordinary case.
 
-Inside a class-contained function, `this` refers to the current class value. The same rule applies to a function inside a space owned by that class; the space does not introduce another receiver. Members may be accessed without `this.` when their names are not hidden by local bindings or parameters, while grouped members keep their space path. See [Member Name Lookup](02-Spaces-And-Classes.md#member-name-lookup).
+Inside an instance function, `this` refers to the current instance. Qualify its members with `this.` and shared members with the singular name, as in `Animal.prefix`. See [[19-Singulars]].
 
 From outside the class value, the function is accessed through the value that provides it.
 

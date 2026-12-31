@@ -102,7 +102,7 @@ Extended is Base or one of (
 ## Qualified Literal Values
 
 ```typical
-Settings (
+Settings is space (
 	small = 16
 
 	Width is one of (
