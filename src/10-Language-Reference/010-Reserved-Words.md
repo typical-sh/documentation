@@ -71,6 +71,6 @@
 
 ## Selection Tokens
 
-`one of`, `many of`, and `one case of` are compound selection keywords. `or` also composes selections in declaration headers. The former `one value of` compound token is removed; no legacy-spelling metadata is retained.
+`one of`, `many of`, and `one case of` are compound selection keywords. Compatible sources follow these keywords in selection declaration headers. The former `one value of` compound token is removed; no legacy-spelling metadata is retained.
 
 `returns` introduces function result annotations, including async and generator results. `get` and `set` prefix property accessor statements. `value` is contextual inside a property setter.

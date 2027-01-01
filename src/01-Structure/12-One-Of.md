@@ -61,7 +61,7 @@ HttpStatus is one of (
 )
 ```
 
-ok and success compare equal but remain separate entries for iteration and display. Duplicate names receive notices. Collisions introduced through composition also receive notices; later entries win recovery.
+ok and success compare equal but remain separate entries for iteration and display. Duplicate names receive notices. Collisions introduced through composition also receive notices; the first entry remains and later conflicting entries are ignored.
 
 ## Literal Values
 
@@ -117,16 +117,17 @@ Base is one of (
 	b
 )
 
-Extended is Base or one of (
+Extended is one of Base (
 	c = 10
 	d
 )
-// Extended: a = 11, b = 12, c = 10, d = 13.
+// Base and Extended retain a = 1, b = 2.
+// Extended adds c = 10, d = 11.
 
-Combined is Typical or Second or Third
+Combined is one of First Second Third
 ```
 
-Explicit values stay fixed. Inferred entries are numbered across the resulting selection after all explicit values. Source declarations remain unchanged. Body spread is not supported.
+Inherited values stay fixed. New inferred entries follow the highest inherited or body-explicit value. A conflicting addition receives a notice and is ignored. Body spread is not supported.
 
 ## Access And Iteration
 

@@ -169,11 +169,11 @@ Message is one case of (
 
 Duplicate case names generate a compiler notice.
 
-Repeated case names are conflicts even when they have identical payloads or arrive from the same ancestor through a diamond. Report a notice and retain the later case as recovery. Do not merge payloads, introduce overloads, or require qualified disambiguation.
+Repeated case names are conflicts even when they have identical payloads or arrive from the same ancestor through a diamond. Report a notice and retain the first case as recovery. Do not merge payloads, introduce overloads, or require qualified disambiguation.
 
 ## Composition
 
-Compose case selections in the header with `or`. Body spreads are not supported.
+List case sources after `one case of`, then an optional body. Body spreads are not supported.
 
 ```typical
 CommonMessage is one case of (
@@ -181,15 +181,15 @@ CommonMessage is one case of (
 	text(value is string)
 )
 
-Message is CommonMessage or one case of (
+Message is one case of CommonMessage (
 	image(url is Url)
 	reaction(emoji is string)
 )
 
-Combined is Typical or Second or Third
+Combined is one case of First Second Third
 ```
 
-Composition preserves source order. Duplicate case names always produce notices, including diamond inheritance and identical declarations. The later case wins recovery. The original source declarations remain unchanged.
+Composition preserves source order, case names, and payload shapes. Duplicate case names produce notices, including diamond inheritance and identical declarations. The first case remains; the later conflicting case is ignored. Source declarations remain unchanged.
 
 ## Extensions
 

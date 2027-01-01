@@ -92,7 +92,7 @@ Base is one of (
 )
 // Base: a = 3, b = 4, c = 2.
 
-Extended is Base or one of (
+Extended is one of Base (
 	d = 10
 	e
 )

@@ -114,7 +114,7 @@ All `many of` values must resolve to integer values. Other underlying value type
 
 Raw integer values may contain bits that are not decomposable from the declared flags. The compiler may generate a notice for unknown bits, but that notice policy is not yet specified.
 
-Explicit aliases and composite values within one original body remain allowed. When composing distinct flag sources, overlapping bits produce notices. Later conflicting entries win recovery; omit earlier conflicting entries in their entirety rather than stripping individual bits.
+Explicit aliases and composite values within one original body remain allowed. When composing distinct flag sources, overlapping bits produce notices. The first entry retains its value; ignore a later conflicting entry in its entirety rather than stripping individual bits.
 
 ## Composition
 
@@ -124,7 +124,7 @@ Permission is many of (
 	write
 )
 
-ExtendedPermission is Permission or many of (
+ExtendedPermission is many of Permission (
 	archive = 8
 	share
 )
@@ -132,7 +132,7 @@ ExtendedPermission is Permission or many of (
 // ExtendedPermission: read = 1, write = 2, archive = 8, share = 16.
 ```
 
-Composition uses `or` in the header. Any number of flag sources may be combined. Body spreads are not allowed. Each source declaration resolves its explicit and inferred values independently before composition. Those values remain fixed in the composed selection. An inline body's inferred values are resolved locally using that body's explicit values and do not renumber entries imported from another source. Duplicate names and overlapping bits receive notices, with later entries winning recovery.
+List any number of flag sources after `many of`, then an optional body. Body spreads are not allowed. Imported values keep their bit positions. Inferred body flags begin above the highest occupied inherited or body-explicit bit. Duplicate names and overlapping bits receive notices; the first entry remains and the later conflicting entry is ignored.
 
 Author-defined functions are not permitted in a `many of` body. The operations below are built-in helpers, not author-defined members.
 

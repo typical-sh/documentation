@@ -50,7 +50,7 @@ Named.small is inferred as 1. Values contains 16 and 32 and does not acquire a m
 
 ## Composition
 
-Compose declarations with `or` in the header. Any number of compatible sources may be listed, with an optional final inline selection body.
+Name compatible source selections immediately after the selection form. An optional body follows all sources. A declaration with sources needs no body; a declaration without sources uses a body.
 
 ```typical
 Base is one of (
@@ -58,62 +58,50 @@ Base is one of (
 	b
 )
 
-Extended is Base or one of (
+Extended is one of Base (
 	c
 )
 
-Combined is Typical or Second or Third
+Combined is one of First Second Third
 
-MorePermission is Permission or many of (
+MorePermission is many of Permission (
 	archive
 )
 
-MoreMessage is Message or one case of (
+MoreMessage is one case of Message (
 	image(url is string)
 )
 ```
 
-Composition expands entries in source order, left to right. A referenced composition contributes its entries in that order. Preserve whether each value was explicit or inferred. Explicit values remain fixed; inferred values are assigned for the entire resulting selection and may differ from their source values. Source declarations remain unchanged. A numeric source entry does not silently convert to a destination's differently numbered entry.
-
-Named selections compose with named selections, flags with flags, and cases with cases. Unnamed alternatives form ordinary unions of types and values. Incompatible selection forms produce a notice.
-
-Selection bodies do not accept `...` spreads of selections, objects, or arrays. This applies to all three forms. Ordinary expression spread elsewhere is unaffected.
+The form (`one of`, `many of`, or `one case of`) is always stated before the sources. Sources are expanded left to right, followed by the body. A source's entries retain their names, values, and case shapes. Composition never renumbers, revalues, or overrides an inherited entry. Source declarations remain unchanged. Sources must use the same selection form. Unnamed alternatives form a union of their types and values. Selection bodies do not accept spreads.
 
 ## Numbering
 
-Reserve all explicit numeric values before assigning inferred entries, regardless of their positions. For `one of`, start above the highest explicit numeric value, then increment by one in declaration order. Inferred values are assigned locally within each declaration before composition; composing a selection preserves the values already assigned by its sources. Inferred values are integers; if explicit fractional values coexist with inferred entries, start at the smallest integer strictly above the highest explicit value. Non-numeric explicit values consume no numeric positions. With no explicit numeric values, begin at 1.
+Each source assigns its inferred values when it is defined. Composition preserves those values. New inferred entries in the body receive values after all inherited entries and all explicit values in that body. For `one of`, start at the smallest integer above the highest numeric value already present, then increment by one. For `many of`, start at the next power of two above the highest occupied bit already present, then double for each inferred flag. With no occupied numeric values, `one of` begins at 1; with no occupied bits, `many of` begins at 1. The special `none` entry remains zero and consumes no inferred position. Explicit nonnumeric values consume no numeric positions. Numeric literals follow [[04-Provisional-Numbers]]; overflow or unrepresentable values produce notices rather than wrapping.
 
 ```typical
 Base is one of (
-	// > 3
 	a
-	// > 4
 	b
-	c = 2
+	c = 10
 )
 
-Extended is Base or one of (
-	d = 10
-	// > 13
-	e
+Extended is one of Base (
+	d
 )
-// Extended: a = 11, b = 12, c = 2, d = 10, e = 13.
-// Base remains a = 3, b = 4, c = 2.
+// Base and Extended both retain a = 11, b = 12, c = 10.
+// Extended adds d = 13.
 ```
-
-For `many of`, begin at the power of two above the highest bit occupied by explicit values in that declaration, then double for each inferred entry. With no occupied explicit bits, begin at 1. The special none entry is zero and consumes no inferred position. Composition does not renumber imported flags; inferred entries in an inline body are numbered only against that body's explicit values.
-
-Numeric literals follow [[04-Provisional-Numbers]], not an unconditional platform-int default. Report overflow or unrepresentable values rather than wrapping.
 
 ## Collisions And Recovery
 
-Conflicts produce notices, not normal overwrite semantics. Later conflicting entries win recovery in all selection forms; earlier conflicting entries are omitted from the recovered selection. Source declarations are not mutated. Reserve written explicit values before inference, including values involved in conflicts, so recovery does not create avoidable inferred collisions.
+Conflicts produce notices. Keep the first definition in expanded order and ignore each later conflicting entry. No selection form silently overwrites or revalues an existing entry. A conflict between sources is a modeling error even when the declarations came through a diamond or the entries appear identical.
 
 - Duplicate named entries conflict.
-- Explicit aliases within a single named `one of` body may share values. Numeric collisions introduced by composing distinct source entries produce notices.
-- Repeated unnamed values produce duplicate notices after normalization.
-- Composed `many of` entries conflict on overlapping bits. Explicit composite flags within one original body remain supported; see [[15-Many-Of]].
-- Duplicate `one case of` names conflict, even with identical payloads or shared origin. Diamond composition does not deduplicate cases. There are no implicit overloads or payload unions.
+- Explicit aliases within one original named `one of` body may share a value. Numeric collisions introduced by composition conflict.
+- Repeated unnamed values conflict after normalization.
+- Composed `many of` entries conflict when their bits overlap. Explicit composites within one original body remain supported; see [[15-Many-Of]].
+- Duplicate `one case of` names conflict, including identical payloads and shared origins. Cases do not merge or overload.
 
 Ignore `nan`, `bomb`, and `unknown` alternatives with notices. A malformed declaration whose form cannot be established uses enum form for recovery. This does not resolve missing values or suppress their notices; unresolved values still follow [[01-Unknowable-Recovery]].
 
