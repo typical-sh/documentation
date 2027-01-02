@@ -100,7 +100,7 @@ Conflicts produce notices. Keep the first definition in expanded order and ignor
 - Duplicate named entries conflict.
 - Explicit aliases within one original named `one of` body may share a value. Numeric collisions introduced by composition conflict.
 - Repeated unnamed values conflict after normalization.
-- Composed `many of` entries conflict when their bits overlap. Explicit composites within one original body remain supported; see [[15-Many-Of]].
+- Overlapping bits conflict when entries come from distinct `many of` sources. Only `many of` allows a named composite to combine entries from the same body using `with`. See [[14-Many-Of]].
 - Duplicate `one case of` names conflict, including identical payloads and shared origins. Cases do not merge or overload.
 
 Ignore `nan`, `bomb`, and `unknown` alternatives with notices. A malformed declaration whose form cannot be established uses enum form for recovery. This does not resolve missing values or suppress their notices; unresolved values still follow [[01-Unknowable-Recovery]].
