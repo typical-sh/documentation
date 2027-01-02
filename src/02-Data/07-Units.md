@@ -120,17 +120,17 @@ This is equivalent for unit checking to:
 width is m = m(10)
 ```
 
-API boundaries should pin the runtime numeric representation with `with`.
+At API boundaries, specify the runtime numeric representation by placing the numeric type before the unit.
 
 ```typical
-measure(width is i64 with cm) (
+measure(width is i64 cm) (
 )
 
-value is i64 with cm = 10cm
+value is i64 cm = 10cm
 provisional is cm = 10
 ```
 
-`value is Unit` leaves the numeric representation provisional. `value is NumericType with Unit` fixes the runtime numeric representation and attaches the erased unit tag.
+`value is Unit` leaves the numeric representation provisional. `value is NumericType Unit` fixes the runtime numeric representation and attaches the erased unit tag.
 
 ## Bare Number Adoption
 

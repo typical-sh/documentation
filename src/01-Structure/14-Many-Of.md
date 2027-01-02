@@ -21,7 +21,7 @@ package {
 }
 ```
 
-Authors can specify values, let the compiler infer them, or mix explicit and inferred values. A named entry can also combine other entries using `with`.
+Authors can specify values, let the compiler infer them, or mix explicit and inferred values. A named entry can also combine other entries into a composite.
 
 In the above case, the values are inferred by the compiler. Inferred values start at 1 and increment by powers of 2. Therefore, if the above values were to be explicit, they would be:
 
@@ -50,13 +50,13 @@ Direction is many of (
 )
 ```
 
-Use `with` to give a combination of flags a name.
+To name a combination of flags, list two or more names after `=`, separated by spaces.
 
 ```
 Interrupts is many of (
 	keyboard
 	mouse
-	input = keyboard with mouse
+	input = keyboard mouse
 	timer
 	shutdown
 )
@@ -64,7 +64,9 @@ Interrupts is many of (
 
 Selecting `input` selects both `keyboard` and `mouse`. The composite introduces no additional flag.
 
-The right-hand side of a composite assignment contains only names declared in the same `many of` body, joined by `with`. Each name may refer to an ordinary flag or another composite. References must be acyclic. Locals, parameters, entries from other selections, runtime expressions, and other operators are not allowed.
+Keep the names on one line when practical. A comma or a new line at the same or lesser indentation ends the assignment. A line indented further than the start of the assignment continues the list.
+
+All names must come from the same `many of` body. Each name may refer to an ordinary flag or another composite. References must be acyclic. Locals, parameters, entries from other selections, runtime expressions, and operators are not allowed.
 
 Explicit values do not need to be powers of two, and they do not need to be clean composites of other declared flags.
 

@@ -40,7 +40,6 @@
 `typeof`
 `undefined`
 `while`
-`with`
 
 ## Reserved Token Candidates (via Rust)
 
